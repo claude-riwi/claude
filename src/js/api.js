@@ -16,7 +16,7 @@ async function request(endpoint, options = {}) {
 
 export const getUserById = (id) => request(`/users/${id}`);
 export const getUsers = () => request("/users");
-export const getUserByEmail = (email) => request(`/users?email=${email}`);
+export const getUserByEmail = (email) => request(`/users?email=${encodeURIComponent(email)}`);
 export const getUserByDocument = (document) => request(`/users?document=${document}`);
 export const createUser = (user) => request("/users", { method: "POST", body: JSON.stringify(user) });
 export const updateUser = (id, data) => request(`/users/${id}`, { method: "PATCH", body: JSON.stringify(data) });
