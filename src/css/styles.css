@@ -1,0 +1,47 @@
+.pagina-registro {
+    background-color: #f2f6fc;
+    color: #000519;
+}
+
+.pagina-registro header {
+    background-color: #001391;
+}
+
+.pagina-registro header h1 {
+    color: white;
+}
+
+.pagina-registro main section {
+    border: 1px solid #dce6f1;
+    border-radius: 15px;
+}
+
+.pagina-registro h2 {
+    color: #001391;
+}
+
+.pagina-registro input {
+    border: 1px solid #b8cce0;
+    outline: none;
+}
+
+.pagina-registro input:focus {
+    border-color: #001391;
+    box-shadow: 0 0 0 2px #85c8ff;
+}
+
+.pagina-registro button {
+    background-color: #001391;
+}
+
+.pagina-registro button:hover {
+    background-color: #000e46;
+}
+
+.pagina-registro a {
+    color: #001391;
+}
+
+.pagina-registro a:hover {
+    color: #4169e1;
+}
