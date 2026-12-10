@@ -18,3 +18,28 @@ function getCurrentUser() {
 if (!getCurrentUser()) {
     window.location.replace("../../index.html");
 }
+
+const logoutButton = document.getElementById("logout-button");
+
+if (logoutButton) {
+    logoutButton.addEventListener("click", async function () {
+        const confirmation = await Swal.fire({
+            icon: "warning",
+            title: "¿Quieres cerrar sesión?",
+            text: "Tendrás que volver a iniciar sesión para entrar.",
+            showCancelButton: true,
+            confirmButtonText: "Sí, cerrar sesión",
+            cancelButtonText: "Seguir aquí",
+            confirmButtonColor: "#001391",
+            reverseButtons: true,
+        });
+
+        if (!confirmation.isConfirmed) {
+            return;
+        }
+
+        localStorage.removeItem("user");
+        sessionStorage.removeItem("user");
+        window.location.replace("../../index.html");
+    });
+}
