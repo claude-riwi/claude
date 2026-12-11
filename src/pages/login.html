@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión | Banco Digital</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body class="min-h-screen bg-[#F4F4F4] font-sans text-[#121212]">
+    <header class="bg-[#004481] text-white">
+        <div class="mx-auto max-w-6xl px-4 py-5">
+            <a href="../../index.html" class="text-2xl font-bold">
+                BBVA
+            </a>
+        </div>
+    </header>
+
+    <main class="mx-auto flex w-full max-w-6xl justify-center px-4 py-10 sm:py-12">
+        <section class="w-full max-w-lg rounded-xl border border-gray-200 bg-white p-6 shadow-md animate__animated animate__fadeIn sm:p-8">
+            <div class="mb-6 text-center">
+                <h1 class="text-2xl font-bold text-[#004481]">Inicia sesión</h1>
+                <p class="mt-2 text-gray-600">
+                    Ingresa con el correo y la contraseña de tu cuenta.
+                </p>
+            </div>
+
+            <form id="formularioLogin">
+                <div class="mb-4">
+                    <label for="correo" class="mb-1 block font-semibold">
+                        Correo electrónico
+                    </label>
+                    <input
+                        type="email"
+                        id="correo"
+                        name="correo"
+                        class="w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="mb-6">
+                    <label for="contrasena" class="mb-1 block font-semibold">
+                        Contraseña
+                    </label>
+                    <input
+                        type="password"
+                        id="contrasena"
+                        name="contrasena"
+                        class="w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" id="botonLogin" class="w-full rounded-lg bg-[#004481] px-4 py-3 font-semibold text-white transition hover:bg-[#072146] disabled:cursor-not-allowed disabled:opacity-50">
+                    Iniciar sesión
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <script type="module" src="../js/login.js"></script>
+</body>
+</html>
