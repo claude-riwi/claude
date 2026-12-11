@@ -1,4 +1,4 @@
-import { getUserById, getAccountsByUser } from "./api.js";
+import { getUserById, getAccountsByUser, getTransactions } from "./api.js";
 
 const storedUser = JSON.parse(localStorage.getItem("user") || sessionStorage.getItem("user"));
 const currentUserId = storedUser?.id || 1;
@@ -9,6 +9,13 @@ const formatCurrency = (amount) =>
     currency: "COP",
     maximumFractionDigits: 0,
   }).format(amount);
+
+const formatDate = (isoString) =>
+  new Date(isoString).toLocaleDateString("es-CO", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
 
 const maskAccountNumber = (number) => `****${String(number).slice(-4)}`;
 
@@ -50,11 +57,58 @@ function renderAccounts(accounts) {
     .join("");
 }
 
+function renderRecentTransactions(transactions, accounts) {
+  const container = document.getElementById("recent-transactions-container");
+  const accountMap = Object.fromEntries(accounts.map((acc) => [acc.id, acc.number]));
+  const userAccountIds = new Set(accounts.map((acc) => acc.id));
+
+  const latestFive = transactions
+    .filter((tx) => userAccountIds.has(tx.accountId))
+    .sort((a, b) => new Date(b.date) - new Date(a.date))
+    .slice(0, 5);
+
+  if (!latestFive.length) {
+    container.innerHTML = `<p class="p-5 text-sm text-gray-500">Aún no registras movimientos en tus cuentas.</p>`;
+    return;
+  }
+
+  const typeLabels = {
+    deposit: "Depósito",
+    withdrawal: "Retiro",
+    transfer_in: "Transferencia recibida",
+    transfer_out: "Transferencia enviada",
+  };
+
+  container.innerHTML = latestFive
+    .map((tx) => {
+      const isIncome = tx.type === "deposit" || tx.type === "transfer_in";
+      const amountColor = isIncome ? "text-emerald-600" : "text-red-600";
+      const sign = isIncome ? "+" : "-";
+      const accNumber = accountMap[tx.accountId] ? maskAccountNumber(accountMap[tx.accountId]) : "";
+
+      return `
+        <div class="p-4 flex flex-wrap items-center justify-between gap-3 hover:bg-gray-50 transition">
+          <div class="space-y-0.5">
+            <p class="text-sm font-semibold text-[#121212]">${tx.description}</p>
+            <p class="text-xs text-gray-500">
+              ${typeLabels[tx.type] || tx.type} · Cuenta ${accNumber} · ${formatDate(tx.date)}
+            </p>
+          </div>
+          <p class="text-sm sm:text-base font-bold ${amountColor}">
+            ${sign}${formatCurrency(tx.amount)}
+          </p>
+        </div>
+      `;
+    })
+    .join("");
+}
+
 async function initDashboard() {
   try {
-    const [user, accounts] = await Promise.all([
+    const [user, accounts, transactions] = await Promise.all([
       getUserById(currentUserId),
       getAccountsByUser(currentUserId),
+      getTransactions(),
     ]);
 
     document.getElementById("welcome-heading").textContent = `Hola, ${user.name}`;
@@ -63,6 +117,7 @@ async function initDashboard() {
     document.getElementById("total-balance").textContent = formatCurrency(totalBalance);
 
     renderAccounts(accounts);
+    renderRecentTransactions(transactions, accounts);
   } catch (error) {
     Swal.fire({
       icon: "error",
