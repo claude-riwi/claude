@@ -1,198 +1,114 @@
 import { getAccountsByUser, updateAccount } from "./api.js";
 
-const listaCuentas = document.getElementById("account-list");
+const button = document.getElementById("toggle-account-status");
+const statusElement = document.getElementById("detail-account-status");
 
-// Hasta que tengamos inicio de sesión, usamos el usuario de prueba 1 de db.json.
-const idUsuarioDemo = 1;
-const formatoMoneda = new Intl.NumberFormat("es-CO", {
-    style: "currency",
-    currency: "COP",
-    maximumFractionDigits: 0,
+function updateButtonState() {
+    const status = statusElement.textContent.trim();
+
+    if (status === "Activa") {
+        button.textContent = "Bloquear cuenta";
+        button.setAttribute("aria-label", "Bloquear cuenta seleccionada");
+        button.disabled = false;
+    } else if (status === "Bloqueada") {
+        button.textContent = "Desbloquear cuenta";
+        button.setAttribute("aria-label", "Desbloquear cuenta seleccionada");
+        button.disabled = false;
+    } else {
+        button.textContent = "Cambiar estado";
+        button.disabled = true;
+    }
+}
+
+const statusObserver = new MutationObserver(updateButtonState);
+statusObserver.observe(statusElement, {
+    childList: true,
+    characterData: true,
+    subtree: true,
 });
 
-let cuentas = [];
+button.addEventListener("click", async function () {
+    button.disabled = true;
 
-function crearElementoTexto(tipo, clase, texto) {
-    const elemento = document.createElement(tipo);
-    elemento.className = clase;
-    elemento.textContent = texto;
-    return elemento;
-}
-
-function mostrarCuentas() {
-    listaCuentas.innerHTML = "";
-
-    if (cuentas.length === 0) {
-        const mensaje = crearElementoTexto(
-            "p",
-            "account-message",
-            "No tienes cuentas para mostrar."
+    try {
+        const selectedCard = document.querySelector(
+            '#accounts-container [data-account-id][aria-pressed="true"]'
         );
-        listaCuentas.appendChild(mensaje);
-        return;
-    }
 
-    for (let i = 0; i < cuentas.length; i++) {
-        const cuenta = cuentas[i];
-        const numeroCuenta = String(cuenta.number);
-
-        let tipoCuenta = "Cuenta de ahorros";
-        if (cuenta.type === "checking") {
-            tipoCuenta = "Cuenta corriente";
+        if (!selectedCard) {
+            throw new Error("No hay una cuenta seleccionada.");
         }
 
-        let textoEstado = "Estado desconocido";
-        let claseEstado = "account-status";
-        let textoBoton = "Estado no válido";
-        let claseBoton = "btn-primary account-button";
-        let puedeCambiarEstado = false;
+        const storedUser =
+            localStorage.getItem("user") || sessionStorage.getItem("user");
 
-        if (cuenta.status === "active") {
-            textoEstado = "Activa";
-            claseEstado += " status-active";
-            textoBoton = "Bloquear cuenta";
-            puedeCambiarEstado = true;
-        } else if (cuenta.status === "blocked") {
-            textoEstado = "Bloqueada";
-            claseEstado += " status-blocked";
-            claseBoton += " unblock-button";
-            textoBoton = "Desbloquear cuenta";
-            puedeCambiarEstado = true;
+        if (!storedUser) {
+            throw new Error("No se encontró la sesión del usuario.");
         }
 
-        const tarjeta = document.createElement("article");
-        tarjeta.className = "account-card card animate__animated animate__fadeIn";
+        const user = JSON.parse(storedUser);
+        if (!user || !user.id) {
+            throw new Error("La sesión guardada no contiene un usuario válido.");
+        }
 
-        const encabezado = document.createElement("div");
-        encabezado.className = "account-header";
-        encabezado.appendChild(
-            crearElementoTexto("h3", "text-xl font-bold", tipoCuenta)
-        );
-        encabezado.appendChild(
-            crearElementoTexto("span", claseEstado, textoEstado)
+        const accounts = await getAccountsByUser(user.id);
+        const account = accounts.find(
+            (item) => String(item.id) === selectedCard.dataset.accountId
         );
 
-        tarjeta.appendChild(encabezado);
-        tarjeta.appendChild(
-            crearElementoTexto(
-                "p",
-                "account-number",
-                "**** " + numeroCuenta.slice(-4)
-            )
-        );
-        tarjeta.appendChild(
-            crearElementoTexto(
-                "p",
-                "text-xl font-bold",
-                formatoMoneda.format(Number(cuenta.balance))
-            )
-        );
+        if (!account) {
+            throw new Error("No se encontró la cuenta seleccionada.");
+        }
 
-        const pieTarjeta = document.createElement("div");
-        pieTarjeta.className = "account-footer";
+        let nextStatus;
+        let action;
+        let confirmationColor;
 
-        const boton = document.createElement("button");
-        boton.type = "button";
-        boton.className = claseBoton;
-        boton.textContent = textoBoton;
-        boton.disabled = !puedeCambiarEstado;
-        boton.setAttribute(
-            "aria-label",
-            textoBoton + " terminada en " + numeroCuenta.slice(-4)
-        );
-        boton.addEventListener("click", function () {
-            cambiarEstadoCuenta(cuenta, boton);
+        if (account.status === "active") {
+            nextStatus = "blocked";
+            action = "bloquear";
+            confirmationColor = "#a4261d";
+        } else if (account.status === "blocked") {
+            nextStatus = "active";
+            action = "desbloquear";
+            confirmationColor = "#16865c";
+        } else {
+            throw new Error("La cuenta tiene un estado no válido.");
+        }
+
+        const confirmation = await Swal.fire({
+            icon: "warning",
+            title: "¿Quieres " + action + " esta cuenta?",
+            text: "Cuenta terminada en " + String(account.number).slice(-4) + ".",
+            showCancelButton: true,
+            confirmButtonText: "Sí, " + action,
+            cancelButtonText: "Cancelar",
+            confirmButtonColor: confirmationColor,
+            reverseButtons: true,
         });
 
-        pieTarjeta.appendChild(boton);
-        tarjeta.appendChild(pieTarjeta);
-        listaCuentas.appendChild(tarjeta);
-    }
-}
-
-async function cargarCuentas() {
-    listaCuentas.innerHTML = "";
-    listaCuentas.appendChild(
-        crearElementoTexto("p", "account-message", "Cargando tus cuentas...")
-    );
-
-    try {
-        cuentas = await getAccountsByUser(idUsuarioDemo);
-        mostrarCuentas();
-    } catch (error) {
-        listaCuentas.innerHTML = "";
-        listaCuentas.appendChild(
-            crearElementoTexto(
-                "p",
-                "account-message",
-                "No fue posible cargar tus cuentas. Verifica que JSON Server esté activo e inténtalo de nuevo."
-            )
-        );
-
-        const botonReintentar = crearElementoTexto(
-            "button",
-            "btn-primary account-button",
-            "Reintentar"
-        );
-        botonReintentar.type = "button";
-        botonReintentar.addEventListener("click", cargarCuentas);
-        listaCuentas.appendChild(botonReintentar);
-    }
-}
-
-async function cambiarEstadoCuenta(cuenta, boton) {
-    let nuevoEstado = "active";
-    let accion = "desbloquear";
-    let colorConfirmacion = "#16865c";
-
-    if (cuenta.status === "active") {
-        nuevoEstado = "blocked";
-        accion = "bloquear";
-        colorConfirmacion = "#a4261d";
-    }
-
-    boton.disabled = true;
-
-    const confirmacion = await Swal.fire({
-        icon: "warning",
-        title: "¿Quieres " + accion + " esta cuenta?",
-        text: "Cuenta terminada en " + String(cuenta.number).slice(-4) + ".",
-        showCancelButton: true,
-        confirmButtonText: "Sí, " + accion,
-        cancelButtonText: "Cancelar",
-        confirmButtonColor: colorConfirmacion,
-        reverseButtons: true,
-    });
-
-    // Si cancela, el estado no cambia y puede volver a usar el botón.
-    if (!confirmacion.isConfirmed) {
-        boton.disabled = false;
-        return;
-    }
-
-    try {
-        await updateAccount(cuenta.id, { status: nuevoEstado });
-        cuenta.status = nuevoEstado;
-        mostrarCuentas();
-
-        let tituloExito = "Cuenta desbloqueada";
-        if (nuevoEstado === "blocked") {
-            tituloExito = "Cuenta bloqueada";
+        if (!confirmation.isConfirmed) {
+            updateButtonState();
+            return;
         }
 
+        await updateAccount(account.id, { status: nextStatus });
         await Swal.fire({
             icon: "success",
-            title: tituloExito,
+            title:
+                nextStatus === "blocked"
+                    ? "Cuenta bloqueada"
+                    : "Cuenta desbloqueada",
             text: "El estado de la cuenta se actualizó correctamente.",
         });
+        window.location.reload();
     } catch (error) {
-        boton.disabled = false;
+        console.error("No se pudo cambiar el estado de la cuenta:", error);
         await Swal.fire({
             icon: "error",
             title: "No se pudo actualizar la cuenta",
             text: "Verifica tu conexión e inténtalo de nuevo.",
         });
+        updateButtonState();
     }
-}
-
-cargarCuentas();
+});
