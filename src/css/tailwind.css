@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+/* Identidad visual del banco */
+@theme {
+    --color-bbva-primary: #001391;
+    --color-bbva-navy: #070E46;
+    --color-bbva-blue: #0C6DFF;
+    --color-bbva-sky: #85C8FF;
+
+    --color-bbva-white: #FFFFFF;
+    --color-bbva-background: #F7F8F8;
+    --color-bbva-gray: #E2E6EA;
+    --color-bbva-text-secondary: #46536D;
+
+    --color-bbva-success: #16865C;
+    --color-bbva-warning: #F5A623;
+    --color-bbva-error: #D93025;
+
+    --font-sans: Arial, Helvetica, sans-serif;
+    --font-display: Georgia, "Times New Roman", serif;
+
+    --radius-card: 8px;
+}
+
+/* Estilos generales */
+@layer base {
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        min-width: 360px;
+        background-color: var(--color-bbva-background);
+        color: var(--color-bbva-navy);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    h1, h2, h3 {
+        color: var(--color-bbva-navy);
+    }
+
+    a {
+        text-decoration: none;
+    }
+
+    button {
+        cursor: pointer;
+    }
+}
+
+/* Componentes reutilizables */
+@layer components {
+    .btn-primary {
+        background-color: var(--color-bbva-primary);
+        color: white;
+        padding: 12px 20px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: background-color 0.2s ease;
+    }
+
+    .btn-primary:hover {
+        background-color: var(--color-bbva-blue);
+    }
+
+    .card {
+        background-color: white;
+        border: 1px solid var(--color-bbva-gray);
+        border-radius: 8px;
+        padding: 24px;
+        box-shadow: 0 4px 14px rgba(7, 14, 70, 0.06);
+    }
+
+    .nav-link {
+        color: var(--color-bbva-text-secondary);
+        font-weight: 600;
+        transition: color 0.2s ease;
+    }
+
+    .nav-link:hover {
+        color: var(--color-bbva-primary);
+    }
+}
+
+/* Ajustes para pantallas pequeñas */
+@media (max-width: 640px) {
+    .card {
+        padding: 16px;
+    }
+}

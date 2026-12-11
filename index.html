@@ -3,165 +3,154 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Claude - Banca digital segura y sencilla.">
+    <meta name="description" content="Banca digital: administra tus productos y consulta tus movimientos.">
+    <title>BBVA | Banco Digital</title>
 
-    <title>Célula Claude | Iniciar sesión</title>
-
-    <!-- Tailwind CSS: clases directamente en el HTML -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
-    <!-- Estilos personalizados de identidad visual -->
+    <!-- Estilos generados con Tailwind CSS -->
     <link rel="stylesheet" href="./src/css/styles.css">
 
     <!-- Animate.css -->
     <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
-    >
+        rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
 
     <!-- SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 
-<body class="min-h-screen bg-white font-sans text-[#070E46]">
+<body class="font-sans">
 
     <!-- Encabezado -->
-    <header class="flex items-center justify-between border-b border-gray-100 px-6 py-5 sm:px-10">
+    <header class="bg-bbva-primary text-white">
+        <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-5">
 
-        <a href="#" class="text-2xl font-bold tracking-tight text-[#001391]">
-            BANCO CLAUDE
-        </a>
-
-        <nav aria-label="Navegación principal">
-            <a href="#ayuda" class="text-sm font-semibold text-[#001391] hover:underline">
-                ¿Necesitas ayuda?
+            <a href="#" class="font-display text-2xl font-bold">
+                BBVA
             </a>
-        </nav>
 
+            <!-- Navegación principal -->
+            <nav aria-label="Navegación principal">
+                <ul class="flex flex-wrap items-center justify-end gap-4 text-sm sm:gap-6">
+                    <li>
+                        <a href="#inicio" class="text-white hover:text-bbva-sky">
+                            Inicio
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#resumen" class="text-white hover:text-bbva-sky">
+                            Mi resumen
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#ayuda" class="text-white hover:text-bbva-sky">
+                            Ayuda
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
     <!-- Contenido principal -->
-    <main class="mx-auto grid min-h-[80vh] max-w-7xl grid-cols-1 items-center gap-12 px-6 py-12 md:grid-cols-2 md:px-10">
+    <main class="mx-auto max-w-6xl px-4 py-8 sm:py-12">
 
-        <!-- Presentación -->
-        <section class="animate__animated animate__fadeIn">
-
-            <p class="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-[#0C6DFF]">
-                Banca digital
+        <!-- Bienvenida -->
+        <section id="inicio" class="mb-8 animate__animated animate__fadeIn">
+            <p class="mb-2 text-sm font-semibold text-bbva-blue">
+                BANCA DIGITAL
             </p>
 
-            <h1 class="mb-6 text-4xl font-bold leading-tight text-[#070E46] sm:text-5xl">
-                Tu banco, siempre contigo.
+            <h1 class="font-display text-3xl font-bold sm:text-4xl">
+                Bienvenido a tu banco
             </h1>
 
-            <p class="max-w-lg text-base leading-7 text-gray-600 sm:text-lg">
-                Administra tus productos, consulta tus movimientos y realiza
-                tus operaciones de manera sencilla y segura.
+            <p class="mt-3 max-w-2xl text-bbva-text-secondary">
+                Consulta tu información y administra tus productos
+                desde un solo lugar.
             </p>
-
-            <div class="mt-10 hidden md:block">
-                <div class="h-2 w-20 rounded-full bg-[#0C6DFF]"></div>
-                <p class="mt-4 text-sm text-gray-500">
-                    Una experiencia digital pensada para ti.
-                </p>
-            </div>
-
         </section>
 
-        <!-- Formulario de inicio de sesión -->
-        <section
-            aria-labelledby="titulo-login"
-            class="animate__animated animate__fadeInUp mx-auto w-full max-w-md rounded-xl border border-gray-100 bg-white p-6 shadow-xl sm:p-10"
-        >
+        <!-- Resumen -->
+        <section id="resumen" aria-labelledby="titulo-resumen">
+            <h2 id="titulo-resumen" class="mb-5 text-2xl font-bold">
+                Mi resumen
+            </h2>
 
-            <div class="mb-8">
-                <h2 id="titulo-login" class="text-2xl font-bold text-[#070E46]">
-                    Bienvenido
-                </h2>
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
 
-                <p class="mt-2 text-sm text-gray-500">
-                    Ingresa tus datos para acceder a tu cuenta.
-                </p>
-            </div>
+                <article class="card">
+                    <p class="text-sm text-bbva-text-secondary">
+                        Mis cuentas
+                    </p>
 
-            <form id="login-form">
+                    <h3 class="mt-3 text-xl font-bold">
+                        Consulta tus cuentas
+                    </h3>
 
-                <!-- Documento -->
-                <div class="mb-5">
-                    <label for="documento" class="mb-2 block text-sm font-semibold">
-                        Número de documento
-                    </label>
+                    <p class="mt-2 text-sm text-bbva-text-secondary">
+                        Revisa tus productos bancarios.
+                    </p>
 
-                    <input
-                        type="text"
-                        id="documento"
-                        name="documento"
-                        placeholder="Ingresa tu documento"
-                        autocomplete="username"
-                        required
-                        class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#0C6DFF] focus:ring-2 focus:ring-[#85C8FF]"
-                    >
-                </div>
-
-                <!-- Contraseña -->
-                <div class="mb-4">
-                    <label for="password" class="mb-2 block text-sm font-semibold">
-                        Contraseña
-                    </label>
-
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        placeholder="Ingresa tu contraseña"
-                        autocomplete="current-password"
-                        required
-                        class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-[#0C6DFF] focus:ring-2 focus:ring-[#85C8FF]"
-                    >
-                </div>
-
-                <!-- Recuperar contraseña -->
-                <div class="mb-7 flex justify-end">
-                    <a href="#" class="text-sm font-semibold text-[#0C6DFF] hover:underline">
-                        ¿Olvidaste tu contraseña?
+                    <a href="#" class="mt-5 inline-block font-semibold text-bbva-blue hover:underline">
+                        Ver cuentas
                     </a>
-                </div>
+                </article>
 
-                <!-- Botón -->
-                <button
-                    type="submit"
-                    class="w-full rounded-lg bg-[#001391] px-5 py-3 font-semibold text-white transition hover:bg-[#0C6DFF] focus:outline-none focus:ring-2 focus:ring-[#85C8FF] focus:ring-offset-2"
-                >
-                    Iniciar sesión
-                </button>
+                <article class="card">
+                    <p class="text-sm text-bbva-text-secondary">
+                        Movimientos
+                    </p>
 
-            </form>
+                    <h3 class="mt-3 text-xl font-bold">
+                        Consulta tus movimientos
+                    </h3>
 
-            <p class="mt-7 text-center text-xs leading-5 text-gray-500">
-                Tus datos están protegidos. Nunca compartas tu contraseña.
+                    <p class="mt-2 text-sm text-bbva-text-secondary">
+                        Revisa tus últimas transacciones.
+                    </p>
+
+                    <a href="#" class="mt-5 inline-block font-semibold text-bbva-blue hover:underline">
+                        Ver movimientos
+                    </a>
+                </article>
+
+                <article class="card">
+                    <p class="text-sm text-bbva-text-secondary">
+                        Seguridad
+                    </p>
+
+                    <h3 class="mt-3 text-xl font-bold">
+                        Protege tu cuenta
+                    </h3>
+
+                    <p class="mt-2 text-sm text-bbva-text-secondary">
+                        Mantén tu información protegida.
+                    </p>
+
+                    <button type="button" class="btn-primary mt-5">
+                        Más información
+                    </button>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Ayuda -->
+        <section id="ayuda" class="mt-8 card">
+            <h2 class="text-xl font-bold">
+                ¿Necesitas ayuda?
+            </h2>
+
+            <p class="mt-2 text-bbva-text-secondary">
+                Estamos aquí para ayudarte con tu banca digital.
             </p>
-
         </section>
 
     </main>
 
-    <!-- Ayuda -->
-    <section id="ayuda" class="border-t border-gray-100 bg-[#F7F8F8] px-6 py-8 text-center">
-
-        <h2 class="text-lg font-bold text-[#070E46]">
-            ¿Necesitas ayuda?
-        </h2>
-
-        <p class="mt-2 text-sm text-gray-600">
-            Estamos aquí para ayudarte con tu banca digital.
-        </p>
-
-    </section>
-
     <!-- Pie de página -->
-    <footer class="bg-[#070E46] px-6 py-5 text-center text-sm text-white">
-        <p>BBVA | Célula Claude</p>
-        <p class="mt-1 text-gray-300">Prototipo académico.</p>
+    <footer class="mt-8 bg-bbva-navy px-4 py-6 text-center text-sm text-white">
+        <p>BBVA | Banca Digital</p>
+        <p class="mt-2">Prototipo académico.</p>
     </footer>
 
 </body>
