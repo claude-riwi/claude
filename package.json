@@ -4,9 +4,7 @@
   "description": "Sistema Bancario",
   "main": "index.js",
   "scripts": {
-    "server": "json-server --watch db.json --port 3000",
-    "build:css": "npx @tailwindcss/cli -i ./src/css/tailwind.css -o ./src/css/styles.css",
-    "watch:css": "npx @tailwindcss/cli -i ./src/css/tailwind.css -o ./src/css/styles.css --watch"
+    "server": "json-server --watch db.json --port 3000"
   },
   "repository": {
     "type": "git",
@@ -21,8 +19,7 @@
   },
   "homepage": "https://github.com/claude-riwi/claude#readme",
   "devDependencies": {
-    "@tailwindcss/cli": "^4.3.5",
-    "json-server": "^0.17.4",
-    "tailwindcss": "^4.3.5"
+    "json-server": "^0.17.4"
   }
 }
+
