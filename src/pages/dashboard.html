@@ -46,6 +46,39 @@
       <div id="accounts-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
+    <!-- Detalle de la cuenta seleccionada -->
+    <section id="account-detail" aria-labelledby="account-detail-heading" class="hidden space-y-4">
+      <div class="border-b border-gray-200 pb-2">
+        <h2 id="account-detail-heading" class="text-lg font-bold text-[#072146]">
+          Detalles de la cuenta
+        </h2>
+      </div>
+
+      <div class="bg-white rounded-lg border border-gray-200 shadow-sm p-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p id="detail-account-type" class="text-sm text-gray-500">
+              Tipo de cuenta
+            </p>
+
+            <p id="detail-account-number" class="text-lg font-bold text-[#072146] mt-1">
+              Número de cuenta
+            </p>
+          </div>
+
+          <span id="detail-account-status" class="text-xs font-semibold rounded-full px-3 py-1"></span>
+        </div>
+
+        <div class="mt-6 border-t border-gray-100 pt-5">
+          <p class="text-sm text-gray-500">Saldo disponible</p>
+
+          <p id="detail-account-balance" class="text-3xl font-bold text-[#072146] mt-1">
+            $0
+          </p>
+        </div>
+      </div>
+    </section>
+
     <!-- Accesos Rápidos -->
     <section aria-labelledby="quick-actions-heading" class="space-y-4 animate__animated animate__fadeIn">
       <div class="flex items-center justify-between border-b border-gray-200 pb-2">
@@ -75,7 +108,9 @@
     <!-- Últimos 5 Movimientos -->
     <section aria-labelledby="recent-transactions-heading" class="space-y-4 animate__animated animate__fadeInUp">
       <div class="flex items-center justify-between border-b border-gray-200 pb-2">
-        <h2 id="recent-transactions-heading" class="text-lg font-bold text-[#072146]">Últimos Movimientos</h2>
+        <h2 id="recent-transactions-heading" class="text-lg font-bold text-[#072146]">
+          Movimientos de la cuenta seleccionada
+        </h2>
         <a href="history.html" class="text-xs font-semibold text-[#1464A5] hover:underline">Ver todos</a>
       </div>
       <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">

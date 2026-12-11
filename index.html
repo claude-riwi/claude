@@ -29,7 +29,7 @@
     <header class="flex items-center justify-between border-b border-gray-100 px-6 py-5 sm:px-10">
 
         <a href="#" class="text-2xl font-bold tracking-tight text-[#001391]">
-            BANCO CLAUDE
+            BANCO DIGITAL CLAUDE
         </a>
 
         <nav aria-label="Navegación principal">
@@ -128,21 +128,31 @@
                 </div>
 
                 <!-- Botón -->
-                <button
-                    type="submit"
-                    class="w-full rounded-lg bg-[#001391] px-5 py-3 font-semibold text-white transition hover:bg-[#0C6DFF] focus:outline-none focus:ring-2 focus:ring-[#85C8FF] focus:ring-offset-2"
-                >
+                <button type="submit" class="w-full rounded-lg bg-[#001391] px-5 py-3 font-semibold text-white 
+                  transition hover:bg-[#0C6DFF] focus:outline-none focus:ring-2 focus:ring-[#85C8FF] focus:ring-offset-2">
                     Iniciar sesión
                 </button>
 
             </form>
 
-            <p class="mt-7 text-center text-xs leading-5 text-gray-500">
+             <!-- Registro de usuario-->
+            <div class="mt-7 border-t border-gray-100 pt-6 text-center">
+
+                <p class="text-sm text-gray-600">
+                    ¿Todavía no tienes una cuenta?
+                </p>
+
+                <a href="./src/pages/register.html" class="bg-[#001391] text-white mt-3 inline-flex w-full items-center justify-center 
+                  rounded-lg px-5 py-3 font-semibold text-[#155EEF] transition hover:bg-[#155EEF] 
+                  hover:text-white focus:outline-none focus:ring-2 focus:ring-[#60A5FA] focus:ring-offset-2">
+                    Crear cuenta
+                </a>
+            </div>
+
+            <p class="mt-6 text-center text-xs leading-5 text-gray-500">
                 Tus datos están protegidos. Nunca compartas tu contraseña.
             </p>
-
         </section>
-
     </main>
 
     <!-- Ayuda -->
@@ -160,9 +170,10 @@
 
     <!-- Pie de página -->
     <footer class="bg-[#070E46] px-6 py-5 text-center text-sm text-white">
-        <p>BBVA | Célula Claude</p>
+        <p>Banco Célula Claude</p>
         <p class="mt-1 text-gray-300">Prototipo académico.</p>
     </footer>
 
+    <script type="module" src="./src/js/auth.js"></script>
 </body>
 </html>
