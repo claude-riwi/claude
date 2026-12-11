@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio | Banco Digital Claude</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="bg-[#F4F4F4] text-[#121212] min-h-screen flex flex-col font-sans">
+
+  <header class="bg-[#004481] text-white shadow-md px-4 py-4">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <a href="dashboard.html" class="text-xl sm:text-2xl font-extrabold tracking-tight text-white flex items-center gap-2">
+        <span>BDC</span>
+        <span class="text-xs font-medium uppercase tracking-widest text-[#2DCCCD] border-l border-blue-400/40 pl-2">
+          Banco Digital Claude
+        </span>
+      </a>
+      <nav aria-label="Navegación principal" class="flex flex-wrap gap-5 text-sm font-medium text-blue-100">
+        <a href="dashboard.html" class="text-white border-b-2 border-[#2DCCCD] pb-1">Inicio</a>
+        <a href="accounts.html" class="hover:text-white transition">Cuentas</a>
+        <a href="operations.html" class="hover:text-white transition">Operaciones</a>
+        <a href="history.html" class="hover:text-white transition">Historial</a>
+        <a href="profile.html" class="hover:text-white transition">Perfil</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl w-full mx-auto px-4 py-8 flex-1 space-y-8">
+    <section aria-labelledby="welcome-heading" class="bg-gradient-to-r from-[#072146] to-[#004481] text-white rounded-lg shadow-sm p-6 sm:p-8 animate__animated animate__fadeIn">
+      <p id="welcome-heading" class="text-blue-200 text-sm font-medium">Cargando usuario...</p>
+      <h1 class="text-xs uppercase tracking-widest text-[#2DCCCD] mt-4 font-semibold">Saldo total consolidado</h1>
+      <p id="total-balance" class="text-3xl sm:text-4xl font-bold text-white mt-1">$0</p>
+    </section>
+
+    <section aria-labelledby="accounts-heading" class="space-y-4">
+      <div class="flex items-center justify-between border-b border-gray-200 pb-2">
+        <h2 id="accounts-heading" class="text-lg font-bold text-[#072146]">Mis Cuentas</h2>
+        <span class="text-xs text-gray-500">Posición global</span>
+      </div>
+      <div id="accounts-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <section id="recent-activity-section" class="space-y-4"></section>
+  </main>
+
+  <script type="module" src="../js/dashboard.js"></script>
+</body>
+</html>
