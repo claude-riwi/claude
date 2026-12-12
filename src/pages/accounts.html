@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuentas | Banco Digital Claude</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body class="bg-[#F5F6F8] min-h-screen">
+
+    <!-- Navegación -->
+    <header class="bg-[#075087] text-white shadow-md">
+
+        <nav class="max-w-7xl mx-auto px-6 py-5 flex flex-wrap justify-between items-center gap-4">
+
+            <a href="dashboard.html" class="flex items-center gap-2">
+                <span class="text-2xl font-extrabold">BDC</span>
+
+                <span class="border-l border-white/30 pl-3 text-xs tracking-widest text-[#36C5D0] font-bold">
+                    BANCO DIGITAL CLAUDE
+                </span>
+            </a>
+
+            <div class="flex flex-wrap items-center gap-5 text-sm font-semibold">
+
+                <a href="dashboard.html" class="hover:text-[#36C5D0]">
+                    Inicio
+                </a>
+
+                <a href="accounts.html" class="text-white border-b-2 border-[#36C5D0] pb-1">
+                    Cuentas
+                </a>
+
+                <a href="operations.html" class="hover:text-[#36C5D0]">
+                    Operaciones
+                </a>
+
+                <a href="history.html" class="hover:text-[#36C5D0]">
+                    Historial
+                </a>
+
+                <a href="profile.html" class="hover:text-[#36C5D0]">
+                    Perfil
+                </a>
+
+                <a href="../../index.html" class="hover:text-[#36C5D0]">
+                    Cerrar sesión
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-8 space-y-8">
+
+        <!-- Encabezado -->
+        <section class="bg-gradient-to-r from-[#092B50] to-[#075087] rounded-xl p-7 text-white shadow-sm">
+
+            <p class="text-sm text-blue-200 mb-2">
+                Banco Digital Claude
+            </p>
+
+            <h1 class="text-3xl font-bold">
+                Mis cuentas
+            </h1>
+
+            <p class="text-sm text-blue-100 mt-2">
+                Administra tus cuentas y abre nuevos productos bancarios.
+            </p>
+
+        </section>
+
+        <!-- Formulario para abrir cuenta -->
+        <section class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+
+            <div class="mb-6">
+                <h2 class="text-xl font-bold text-[#072B50]">
+                    Abrir una nueva cuenta
+                </h2>
+
+                <p class="text-sm text-gray-500 mt-1">
+                    Selecciona el tipo de cuenta que deseas abrir.
+                </p>
+            </div>
+
+            <form id="open-account-form"
+                class="flex flex-col sm:flex-row sm:items-end gap-4">
+
+                <div class="w-full sm:max-w-sm">
+
+                    <label for="account-type"
+                        class="block text-sm font-semibold text-[#172B4D] mb-2">
+                        Tipo de cuenta
+                    </label>
+
+                    <select id="account-type"
+                        name="accountType"
+                        required
+                        class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#17649A]">
+
+                        <option value="" disabled selected>
+                            Selecciona una opción
+                        </option>
+
+                        <option value="savings">
+                            Cuenta de Ahorros
+                        </option>
+
+                        <option value="checking">
+                            Cuenta Corriente
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button type="submit"
+                    id="open-account-button"
+                    class="bg-[#075087] hover:bg-[#063D68] text-white font-semibold px-6 py-3 rounded-lg transition disabled:opacity-50">
+
+                    + Abrir cuenta
+
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Listado de cuentas -->
+        <section class="space-y-5">
+
+            <div class="flex justify-between items-center border-b border-gray-200 pb-3">
+
+                <h2 class="text-xl font-bold text-[#072B50]">
+                    Mis productos
+                </h2>
+
+                <span class="text-xs text-gray-500">
+                    Cuentas registradas
+                </span>
+
+            </div>
+
+            <div id="accounts-container"
+                class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+
+                <p class="text-sm text-gray-500">
+                    Cargando tus cuentas...
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+<script type="module" src="../js/accounts.js"></script>
+</body>
+</html>
