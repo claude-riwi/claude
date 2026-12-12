@@ -1,0 +1,247 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Laura Gómez",
+      "document": "1000000001",
+      "birthDate": "1998-05-14",
+      "email": "laura@correo.com",
+      "phone": "3000000001",
+      "password": "Demo1234*",
+      "role": "client",
+      "createdAt": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "name": "Carlos Ruiz",
+      "document": "1000000002",
+      "birthDate": "1995-08-20",
+      "email": "carlos@correo.com",
+      "phone": "3000000002",
+      "password": "Demo1234*",
+      "role": "client",
+      "createdAt": "2026-12-01T10:05:00Z"
+    },
+    {
+      "id": 3,
+      "name": "Sofía Torres",
+      "document": "1000000003",
+      "birthDate": "2010-03-15",
+      "email": "sofia@correo.com",
+      "phone": "3000000003",
+      "password": "Demo1234*",
+      "role": "client",
+      "createdAt": "2026-12-01T10:10:00Z"
+    },
+    {
+      "name": "Juliana Castellar",
+      "document": "1234567094",
+      "birthDate": "2005-07-04",
+      "email": "jujdew@gmailcom",
+      "phone": "3162345678",
+      "password": "julito03*",
+      "role": "client",
+      "createdAt": "2026-12-11T17:11:20.005Z",
+      "id": 4
+    }
+  ],
+  "accounts": [
+    {
+      "id": 1,
+      "userId": 1,
+      "number": "4001234567",
+      "type": "savings",
+      "balance": 2500000,
+      "status": "active",
+      "createdAt": "2026-12-01T10:15:00Z"
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "number": "4001234568",
+      "type": "checking",
+      "balance": 850000,
+      "status": "active",
+      "createdAt": "2026-12-01T10:16:00Z"
+    },
+    {
+      "id": 3,
+      "userId": 1,
+      "number": "4001234569",
+      "type": "savings",
+      "balance": 100000,
+      "status": "blocked",
+      "createdAt": "2026-12-01T10:17:00Z"
+    },
+    {
+      "id": 4,
+      "userId": 2,
+      "number": "4009876543",
+      "type": "savings",
+      "balance": 1800000,
+      "status": "active",
+      "createdAt": "2026-12-01T10:18:00Z"
+    },
+    {
+      "id": 5,
+      "userId": 2,
+      "number": "4009876544",
+      "type": "checking",
+      "balance": 420000,
+      "status": "active",
+      "createdAt": "2026-12-01T10:19:00Z"
+    }
+  ],
+  "transactions": [
+    {
+      "id": 1,
+      "accountId": 1,
+      "type": "deposit",
+      "amount": 1000000,
+      "description": "Depósito inicial",
+      "targetAccount": null,
+      "balanceAfter": 1000000,
+      "date": "2026-12-01T11:00:00Z"
+    },
+    {
+      "id": 2,
+      "accountId": 1,
+      "type": "deposit",
+      "amount": 2000000,
+      "description": "Pago nómina",
+      "targetAccount": null,
+      "balanceAfter": 3000000,
+      "date": "2026-12-01T12:00:00Z"
+    },
+    {
+      "id": 3,
+      "accountId": 1,
+      "type": "withdrawal",
+      "amount": 200000,
+      "description": "Retiro cajero",
+      "targetAccount": null,
+      "balanceAfter": 2800000,
+      "date": "2026-12-02T09:00:00Z"
+    },
+    {
+      "id": 4,
+      "accountId": 1,
+      "type": "transfer_out",
+      "amount": 300000,
+      "description": "Transferencia a Carlos",
+      "targetAccount": "4009876543",
+      "balanceAfter": 2500000,
+      "date": "2026-12-02T10:00:00Z"
+    },
+    {
+      "id": 5,
+      "accountId": 4,
+      "type": "transfer_in",
+      "amount": 300000,
+      "description": "Transferencia de Laura",
+      "targetAccount": "4001234567",
+      "balanceAfter": 1800000,
+      "date": "2026-12-02T10:00:00Z"
+    },
+    {
+      "id": 6,
+      "accountId": 2,
+      "type": "deposit",
+      "amount": 1000000,
+      "description": "Apertura corriente",
+      "targetAccount": null,
+      "balanceAfter": 1000000,
+      "date": "2026-12-02T11:00:00Z"
+    },
+    {
+      "id": 7,
+      "accountId": 2,
+      "type": "withdrawal",
+      "amount": 150000,
+      "description": "Retiro corresponsal",
+      "targetAccount": null,
+      "balanceAfter": 850000,
+      "date": "2026-12-02T14:00:00Z"
+    },
+    {
+      "id": 8,
+      "accountId": 3,
+      "type": "deposit",
+      "amount": 100000,
+      "description": "Ahorro programado",
+      "targetAccount": null,
+      "balanceAfter": 100000,
+      "date": "2026-12-03T08:00:00Z"
+    },
+    {
+      "id": 9,
+      "accountId": 4,
+      "type": "deposit",
+      "amount": 1500000,
+      "description": "Depósito efectivo",
+      "targetAccount": null,
+      "balanceAfter": 1500000,
+      "date": "2026-12-03T09:00:00Z"
+    },
+    {
+      "id": 10,
+      "accountId": 5,
+      "type": "deposit",
+      "amount": 500000,
+      "description": "Depósito inicial",
+      "targetAccount": null,
+      "balanceAfter": 500000,
+      "date": "2026-12-03T10:00:00Z"
+    },
+    {
+      "id": 11,
+      "accountId": 5,
+      "type": "withdrawal",
+      "amount": 80000,
+      "description": "Retiro cajero",
+      "targetAccount": null,
+      "balanceAfter": 420000,
+      "date": "2026-12-03T11:00:00Z"
+    },
+    {
+      "id": 12,
+      "accountId": 1,
+      "type": "deposit",
+      "amount": 100000,
+      "description": "Devolución",
+      "targetAccount": null,
+      "balanceAfter": 2600000,
+      "date": "2026-12-04T09:00:00Z"
+    },
+    {
+      "id": 13,
+      "accountId": 1,
+      "type": "withdrawal",
+      "amount": 100000,
+      "description": "Retiro efectivo",
+      "targetAccount": null,
+      "balanceAfter": 2500000,
+      "date": "2026-12-04T10:00:00Z"
+    },
+    {
+      "id": 14,
+      "accountId": 2,
+      "type": "deposit",
+      "amount": 50000,
+      "description": "Abono",
+      "targetAccount": null,
+      "balanceAfter": 900000,
+      "date": "2026-12-04T15:00:00Z"
+    },
+    {
+      "id": 15,
+      "accountId": 2,
+      "type": "withdrawal",
+      "amount": 50000,
+      "description": "Retiro",
+      "targetAccount": null,
+      "balanceAfter": 850000,
+      "date": "2026-12-04T16:00:00Z"
+    }
+  ]
+}

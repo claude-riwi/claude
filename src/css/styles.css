@@ -1,0 +1,84 @@
+/* ========================================
+   IDENTIDAD VISUAL - CÉLULA CLAUDE
+   ======================================== */
+
+/* Variables de identidad visual */
+:root {
+    --bbva-primary: #001391;
+    --bbva-navy: #070E46;
+    --bbva-blue: #0C6DFF;
+    --bbva-white: #FFFFFF;
+    --bbva-background: #F7F8F8;
+    --bbva-sky: #85C8FF;
+
+    --bbva-text: #070E46;
+    --bbva-text-secondary: #5B6470;
+
+    --bbva-border: #E2E6EA;
+    --bbva-success: #16865C;
+    --bbva-warning: #F5A623;
+    --bbva-error: #D93025;
+
+    --font-heading: Georgia, "Times New Roman", serif;
+    --font-body: Arial, Helvetica, sans-serif;
+
+    --radius-default: 8px;
+}
+
+/* Configuración general */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-width: 360px;
+    font-family: var(--font-body);
+    color: var(--bbva-text);
+    background-color: var(--bbva-white);
+}
+
+/* Tipografía */
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+}
+
+/* Elementos de formulario */
+input,
+button {
+    font: inherit;
+}
+
+input {
+    color: var(--bbva-text);
+}
+
+input::placeholder {
+    color: #8A929B;
+}
+
+/* Interacción y accesibilidad */
+a,
+button,
+input {
+    transition: all 0.2s ease;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--bbva-sky);
+    outline-offset: 3px;
+}
+
+/* Imágenes */
+img {
+    max-width: 100%;
+    display: block;
+}
