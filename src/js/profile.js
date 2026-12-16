@@ -1,10 +1,7 @@
 import { getUserById, updateUser } from "./api.js";
 import {
-    fechaMaximaPermitida,
     normalizarCorreo,
     camposCompletos,
-    fechaNacimientoValida,
-    esMayorDeEdad,
     correoDisponible
 } from "./validaciones-perfil.js";
 
@@ -23,12 +20,10 @@ const botonCancelar = document.getElementById("btnCancelar");
 const botonGuardar = document.getElementById("btnGuardar");
 
 // Campos que el usuario puede modificar
-const camposEditables = [campoNombre, campoFecha, campoCorreo, campoTelefono];
+const camposEditables = [campoNombre, campoCorreo, campoTelefono];
 
 // Datos del usuario tal como están guardados en el servidor
 let usuarioActual = null;
-
-campoFecha.max = fechaMaximaPermitida();
 
 function mostrarDatos(usuario) {
     document.getElementById("profile-heading").textContent = usuario.name;
@@ -98,11 +93,10 @@ formulario.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     const nombre = campoNombre.value.trim();
-    const fecha = campoFecha.value;
     const correo = normalizarCorreo(campoCorreo.value);
     const telefono = campoTelefono.value.trim();
 
-    if (!camposCompletos({ nombre, fecha, correo, telefono })) {
+    if (!camposCompletos({ nombre, correo, telefono })) {
         Swal.fire({
             icon: "error",
             title: "Campos incompletos",
@@ -111,20 +105,20 @@ formulario.addEventListener("submit", async function (event) {
         return;
     }
 
-    if (!fechaNacimientoValida(fecha)) {
-        Swal.fire({
-            icon: "error",
-            title: "Fecha no válida",
-            text: "Ingresa una fecha de nacimiento válida."
-        });
-        return;
-    }
+    // Si no hubo cambios no se envía nada al servidor
+    const sinCambios =
+        nombre === usuarioActual.name &&
+        correo === usuarioActual.email &&
+        telefono === usuarioActual.phone;
 
-    if (!esMayorDeEdad(fecha)) {
+    if (sinCambios) {
+        mostrarDatos(usuarioActual);
+        cambiarModoEdicion(false);
+
         Swal.fire({
-            icon: "warning",
-            title: "Actualización no permitida",
-            text: "Debes ser mayor de edad. Acude a la oficina más cercana para actualizar tus datos."
+            icon: "info",
+            title: "Sin cambios",
+            text: "No modificaste ningún dato de tu perfil."
         });
         return;
     }
@@ -143,7 +137,6 @@ formulario.addEventListener("submit", async function (event) {
 
         const usuarioActualizado = await updateUser(usuarioActual.id, {
             name: nombre,
-            birthDate: fecha,
             email: correo,
             phone: telefono
         });
