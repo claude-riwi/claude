@@ -37,7 +37,7 @@
       "name": "Juliana Castellar",
       "document": "1234567094",
       "birthDate": "2005-07-04",
-      "email": "jujdew@gmailcom",
+      "email": "julianacastellarpretel@gmail.com",
       "phone": "3162345678",
       "password": "julito03*",
       "role": "client",
@@ -62,7 +62,7 @@
       "userId": 1,
       "number": "4001234567",
       "type": "savings",
-      "balance": 2500000,
+      "balance": 1500000,
       "status": "active",
       "createdAt": "2026-12-01T10:15:00Z"
     },
@@ -71,7 +71,7 @@
       "userId": 1,
       "number": "4001234568",
       "type": "checking",
-      "balance": 850000,
+      "balance": 500000,
       "status": "active",
       "createdAt": "2026-12-01T10:16:00Z"
     },
@@ -80,7 +80,7 @@
       "userId": 1,
       "number": "4001234569",
       "type": "savings",
-      "balance": 100000,
+      "balance": 550000,
       "status": "active",
       "createdAt": "2026-12-01T10:17:00Z"
     },
@@ -89,7 +89,7 @@
       "userId": 2,
       "number": "4009876543",
       "type": "savings",
-      "balance": 1800000,
+      "balance": 2300000,
       "status": "active",
       "createdAt": "2026-12-01T10:18:00Z"
     },
@@ -133,10 +133,19 @@
       "userId": 1,
       "number": "4002724115",
       "type": "checking",
-      "balance": 0,
+      "balance": 400000,
       "status": "active",
       "createdAt": "2026-12-12T01:58:47.996Z",
       "id": 9
+    },
+    {
+      "userId": 1,
+      "number": "4004394379",
+      "type": "checking",
+      "balance": 0,
+      "status": "active",
+      "createdAt": "2026-12-12T02:15:29.327Z",
+      "id": 10
     }
   ],
   "transactions": [
@@ -289,6 +298,116 @@
       "targetAccount": null,
       "balanceAfter": 850000,
       "date": "2026-12-04T16:00:00Z"
+    },
+    {
+      "accountId": 3,
+      "type": "transfer_out",
+      "amount": 50000,
+      "description": "Transferencia entre cuentas propias",
+      "targetAccount": "4001234568",
+      "balanceAfter": 50000,
+      "date": "2026-12-16T00:46:13.297Z",
+      "id": 16
+    },
+    {
+      "accountId": 3,
+      "type": "transfer_out",
+      "amount": 50000,
+      "description": "Transferencia entre cuentas propias",
+      "targetAccount": "4001234568",
+      "balanceAfter": 50000,
+      "date": "2026-12-16T00:46:13.297Z",
+      "id": 17
+    },
+    {
+      "accountId": 2,
+      "type": "transfer_in",
+      "amount": 50000,
+      "description": "Transferencia entre cuentas propias",
+      "targetAccount": "4001234569",
+      "balanceAfter": 900000,
+      "date": "2026-12-16T00:46:13.297Z",
+      "id": 18
+    },
+    {
+      "accountId": 1,
+      "type": "transfer_out",
+      "amount": 500000,
+      "description": "Transferencia entre cuentas propias",
+      "targetAccount": "4001234569",
+      "balanceAfter": 2000000,
+      "date": "2026-12-16T00:53:31.485Z",
+      "id": 19
+    },
+    {
+      "accountId": 1,
+      "type": "transfer_out",
+      "amount": 500000,
+      "description": "Transferencia entre cuentas propias",
+      "targetAccount": "4001234569",
+      "balanceAfter": 2000000,
+      "date": "2026-12-16T00:53:31.485Z",
+      "id": 20
+    },
+    {
+      "accountId": 3,
+      "type": "transfer_in",
+      "amount": 500000,
+      "description": "Transferencia entre cuentas propias",
+      "targetAccount": "4001234567",
+      "balanceAfter": 550000,
+      "date": "2026-12-16T00:53:31.485Z",
+      "id": 21
+    },
+    {
+      "accountId": 1,
+      "type": "transfer_out",
+      "amount": 500000,
+      "description": "Transferencia a terceros",
+      "targetAccount": "4009876543",
+      "balanceAfter": 1500000,
+      "date": "2026-12-16T01:32:49.216Z",
+      "id": 22
+    },
+    {
+      "accountId": 1,
+      "type": "transfer_out",
+      "amount": 500000,
+      "description": "Transferencia a terceros",
+      "targetAccount": "4009876543",
+      "balanceAfter": 1500000,
+      "date": "2026-12-16T01:32:49.216Z",
+      "id": 23
+    },
+    {
+      "accountId": 4,
+      "type": "transfer_in",
+      "amount": 500000,
+      "description": "Transferencia recibida",
+      "targetAccount": "4001234567",
+      "balanceAfter": 2300000,
+      "date": "2026-12-16T01:32:49.216Z",
+      "id": 24
+    },
+    {
+      "accountId": 2,
+      "type": "transfer_out",
+      "amount": 400000,
+      "description": "Transferencia entre cuentas propias",
+      "targetAccount": "4002724115",
+      "balanceAfter": 500000,
+      "date": "2026-12-16T01:38:00.747Z",
+      "id": 25
+    },
+    {
+      "accountId": 9,
+      "type": "transfer_in",
+      "amount": 400000,
+      "description": "Transferencia entre cuentas propias",
+      "targetAccount": "4001234568",
+      "balanceAfter": 400000,
+      "date": "2026-12-16T01:38:00.747Z",
+      "id": 26
     }
   ]
 }

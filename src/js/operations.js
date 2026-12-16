@@ -1,20 +1,43 @@
-
 import {
     getAccountsByUser,
+    getAccountByNumber,
     updateAccount,
     createTransaction
 } from "./api.js";
 
-// Elementos del formulario
+//Elementos del formulario entre cuanta propia y a terceros
+const thirdPartyForm = document.getElementById("third-party-form");
+const thirdPartySource = document.getElementById("third-party-source");
+const thirdPartyNumber = document.getElementById("third-party-number");
+const thirdPartyAmount = document.getElementById("third-party-amount");
+const thirdPartyButton = document.getElementById("third-party-button");
+
+// Elementos del formulario entre cuentas propias
 const transferForm = document.getElementById("transfer-form");
 const sourceSelect = document.getElementById("source-account");
 const targetSelect = document.getElementById("target-account");
 const amountInput = document.getElementById("transfer-amount");
 const transferButton = document.getElementById("transfer-button");
 
+// Selector del tipo de transferencia
+const transferTypeSelect = document.getElementById("transfer-type");
+const ownTransferSection = document.getElementById("own-transfer-section");
+const thirdPartySection = document.getElementById("third-party-section");
+
+// Mostrar el formulario según el tipo de transferencia
+transferTypeSelect.addEventListener("change", () => {
+    if (transferTypeSelect.value === "own") {
+        ownTransferSection.classList.remove("hidden");
+        thirdPartySection.classList.add("hidden");
+
+    } else {
+        ownTransferSection.classList.add("hidden");
+        thirdPartySection.classList.remove("hidden");
+    }
+});
+
 // Obtener el usuario que inició sesión
-const storedUser =
-    localStorage.getItem("user") || sessionStorage.getItem("user");
+const storedUser = localStorage.getItem("user") || sessionStorage.getItem("user");
 
 const currentUser = storedUser ? JSON.parse(storedUser) : null;
 
@@ -45,6 +68,9 @@ async function loadAccounts() {
         targetSelect.innerHTML =
             '<option value="">Selecciona la cuenta de destino</option>';
 
+        thirdPartySource.innerHTML =
+            '<option value="">Selecciona tu cuenta</option>';
+
         userAccounts.forEach((account) => {
             const optionText =
                 `${account.type === "savings" ? "Ahorros" : "Corriente"} - ` +
@@ -59,6 +85,11 @@ async function loadAccounts() {
             const targetOption = document.createElement("option");
             targetOption.value = account.id;
             targetOption.textContent = optionText;
+
+            const thirdPartyOption = document.createElement("option");
+            thirdPartyOption.value = account.id;
+            thirdPartyOption.textContent = optionText;
+            thirdPartySource.appendChild(thirdPartyOption);
 
             sourceSelect.appendChild(sourceOption);
             targetSelect.appendChild(targetOption);
@@ -219,3 +250,175 @@ transferForm.addEventListener("submit", async (event) => {
 
 // Cargar las cuentas al entrar a la página
 loadAccounts();
+
+// Realizar transferencia a terceros
+thirdPartyForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    try {
+        const sourceId = thirdPartySource.value;
+        const accountNumber = thirdPartyNumber.value.trim();
+        const amount = Number(thirdPartyAmount.value);
+
+        // Validar los campos
+        if (!sourceId || !accountNumber || !amount) {
+            throw new Error("Debes completar todos los campos.");
+        }
+
+        if (!/^\d{10}$/.test(accountNumber)) {
+            throw new Error("El número de cuenta debe tener 10 dígitos.");
+        }
+
+        if (!Number.isSafeInteger(amount) || amount <= 0) {
+            throw new Error("El monto debe ser un número entero mayor que cero.");
+        }
+
+        // Buscar la cuenta de origen
+        const sourceAccount = userAccounts.find(
+            (account) => String(account.id) === sourceId
+        );
+
+        if (!sourceAccount) {
+            throw new Error("No se encontró la cuenta de origen.");
+        }
+
+        if (sourceAccount.status !== "active") {
+            throw new Error("Tu cuenta de origen está bloqueada.");
+        }
+
+        // Buscar la cuenta destino por su número
+        const accountsFound = await getAccountByNumber(accountNumber);
+
+        const targetAccount = Array.isArray(accountsFound)
+            ? accountsFound[0]
+            : accountsFound;
+
+        if (!targetAccount) {
+            throw new Error("No existe una cuenta con ese número.");
+        }
+
+        // Impedir enviar dinero a la misma cuenta
+        if (String(sourceAccount.id) === String(targetAccount.id)) {
+            throw new Error("No puedes transferir a la misma cuenta de origen.");
+        }
+
+        // Comprobar que sea una cuenta de otra persona
+        if (String(targetAccount.userId) === String(currentUser.id)) {
+            throw new Error(
+                "Esta cuenta también te pertenece. Utiliza la transferencia entre tus propias cuentas."
+            );
+        }
+
+        // Validar que la cuenta destino esté activa
+        if (targetAccount.status !== "active") {
+            throw new Error("La cuenta del destinatario está bloqueada.");
+        }
+
+        // Validar saldo suficiente
+        if (Number(sourceAccount.balance) < amount) {
+            throw new Error("No tienes saldo suficiente para esta transferencia.");
+        }
+
+        // Calcular los nuevos saldos
+        const sourceBalance = Number(sourceAccount.balance) - amount;
+        const targetBalance = Number(targetAccount.balance) + amount;
+
+        // Mostrar resumen y pedir confirmación
+        const confirmation = await Swal.fire({
+            icon: "question",
+            title: "Confirmar transferencia",
+            html: `
+                <div class="text-left">
+                    <p><strong>Valor:</strong> ${formatCurrency(amount)}</p>
+                    <p><strong>Cuenta origen:</strong> ****${String(sourceAccount.number).slice(-4)}</p>
+                    <p><strong>Cuenta destino:</strong> ****${String(targetAccount.number).slice(-4)}</p>
+                </div>
+                <p class="mt-3">¿Deseas continuar con esta operación?</p>
+            `,
+            showCancelButton: true,
+            confirmButtonText: "Sí, enviar dinero",
+            cancelButtonText: "Cancelar",
+            confirmButtonColor: "#075087",
+            reverseButtons: true
+        });
+
+        if (!confirmation.isConfirmed) {
+            return;
+        }
+
+        thirdPartyButton.disabled = true;
+        thirdPartyButton.textContent = "Procesando...";
+
+        const transactionDate = new Date().toISOString();
+
+        // Actualizar los saldos de las dos cuentas
+        await Promise.all([
+            updateAccount(sourceAccount.id, {
+                balance: sourceBalance
+            }),
+            updateAccount(targetAccount.id, {
+                balance: targetBalance
+            })
+        ]);
+
+        // Registrar el egreso en la cuenta de origen
+        await createTransaction({
+            accountId: sourceAccount.id,
+            type: "transfer_out",
+            amount: amount,
+            description: "Transferencia a terceros",
+            targetAccount: String(targetAccount.number),
+            balanceAfter: sourceBalance,
+            date: transactionDate
+        });
+
+        // Registrar el ingreso en la cuenta destino
+        await createTransaction({
+            accountId: targetAccount.id,
+            type: "transfer_in",
+            amount: amount,
+            description: "Transferencia recibida",
+            targetAccount: String(sourceAccount.number),
+            balanceAfter: targetBalance,
+            date: transactionDate
+        });
+
+        // Actualizar las cuentas propias mostradas
+        await loadAccounts();
+
+        // Limpiar el formulario
+        thirdPartyForm.reset();
+
+        // Mostrar comprobante
+        await Swal.fire({
+            icon: "success",
+            title: "¡Transferencia realizada!",
+            html: `
+                <div class="text-left">
+                    <p><strong>Comprobante de transferencia</strong></p>
+                    <p>Fecha: ${new Date(transactionDate).toLocaleString("es-CO")}</p>
+                    <p>Valor enviado: ${formatCurrency(amount)}</p>
+                    <p>Cuenta origen: ****${String(sourceAccount.number).slice(-4)}</p>
+                    <p>Cuenta destino: ****${String(targetAccount.number).slice(-4)}</p>
+                    <p>Estado: Exitosa</p>
+                </div>
+            `,
+            confirmButtonText: "Aceptar",
+            confirmButtonColor: "#075087"
+        });
+
+    } catch (error) {
+        console.error("Error en la transferencia a terceros:", error);
+
+        await Swal.fire({
+            icon: "error",
+            title: "No se pudo realizar la transferencia",
+            text: error.message
+        });
+
+    } finally {
+        thirdPartyButton.disabled = false;
+        thirdPartyButton.textContent = "Enviar dinero";
+    }
+});
+
