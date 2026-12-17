@@ -36,7 +36,7 @@
             </h2>
 
             <p class="text-gray-600 mt-2">
-                Realiza transferencias y depósitos en tus cuentas.
+                Realiza transferencias, depósitos y retiros en tus cuentas.
             </p>
         </section>
 
@@ -49,6 +49,7 @@
                 <option value="own">Transferencia entre mis cuentas</option>
                 <option value="third-party">Transferencia a terceros</option>
                 <option value="deposit">Depósito a cuenta propia</option>
+                <option value="withdrawal">Retiro de dinero</option>
             </select>
         </section>
 
@@ -186,6 +187,51 @@
                 <button type="submit" id="deposit-button" class="w-full bg-[#004481] hover:bg-[#1464A5] text-white 
                     font-semibold rounded-lg py-3 transition">
                     Depositar dinero
+                </button>
+            </form>
+        </section>
+
+        <section id="withdrawal-section" class="bg-white rounded-2xl shadow-sm p-6 mt-8 hidden">
+            <h3 class="text-xl font-bold text-[#142B52] mb-2">
+                Retiro de dinero
+            </h3>
+
+            <p class="text-gray-500 text-sm mb-6">
+                Selecciona una de tus cuentas activas e indica el monto que deseas retirar.
+            </p>
+
+            <form id="withdrawal-form" class="space-y-5">
+                <div>
+                    <label for="withdrawal-account" class="block font-semibold text-gray-700 mb-2">
+                        Cuenta de origen
+                    </label>
+
+                    <select id="withdrawal-account" name="accountId" class="w-full border border-gray-300 rounded-lg p-3" required>
+                        <option value="">Selecciona una cuenta activa</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="withdrawal-amount" class="block font-semibold text-gray-700 mb-2">
+                        Valor a retirar
+                    </label>
+
+                    <input type="number" id="withdrawal-amount" name="amount" min="1" step="any" placeholder="Ejemplo: 100000"
+                        class="w-full border border-gray-300 rounded-lg p-3" required>
+                </div>
+
+                <div>
+                    <label for="withdrawal-description" class="block font-semibold text-gray-700 mb-2">
+                        Descripción (opcional)
+                    </label>
+
+                    <input type="text" id="withdrawal-description" name="description" maxlength="80"
+                        placeholder="Ejemplo: Retiro en efectivo" class="w-full border border-gray-300 rounded-lg p-3">
+                </div>
+
+                <button type="submit" id="withdrawal-button" class="w-full bg-[#072146] hover:bg-[#004481] text-white 
+                    font-semibold rounded-lg py-3 transition">
+                    Retirar dinero
                 </button>
             </form>
         </section>
