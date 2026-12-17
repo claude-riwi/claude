@@ -433,36 +433,38 @@ const bankKnowledge = [
     }
 ];
 
+
 // ============================================
 // PROTECCIÓN DE INFORMACIÓN SENSIBLE
 // ============================================
 
 function containsSensitiveInformation(message) {
 
+    // Normalizar el mensaje
     const text = normalizeText(message);
 
     const patterns = [
 
-        // Contraseñas escritas junto con su valor
-        /\b(mi contrasena|mi clave|mi password|mi pin)\s*(es|:|-)?\s*\S+/i,
+        // Contraseñas, claves y PIN
+        /\b(mi )?(contrasena|clave|password|pin)\s*(es|:|-|=)?\s*\S+/i,
 
-        // Códigos de seguridad con su valor
-        /\b(cvv|cvc|otp|token|codigo de seguridad|codigo de verificacion)\s*(es|:|-)?\s*\w+/i,
+        // Códigos de seguridad y verificación
+        /\b(cvv|cvc|otp|token|codigo de seguridad|codigo de verificacion)\s*(es|:|-|=)?\s*\w+/i,
 
-        // Números de tarjetas
+        // Números de tarjetas de 13 a 19 dígitos
         /\b(?:\d[ -]?){13,19}\b/,
 
-        // Documento o cuenta acompañados del número
-        /\b(documento|cedula|cuenta bancaria|numero de cuenta)\s*(es|:|-)?\s*\d{5,20}\b/,
+        // Documentos y cuentas bancarias
+        /\b(documento|cedula|cuenta bancaria|numero de cuenta)\s*(es|:|-|=)?\s*\d{5,20}\b/i,
 
-        // Correo electrónico personal
+        // Correos electrónicos
         /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i,
 
         // Teléfonos de 10 o más dígitos
         /\b(?:\+?\d[\s-]?){10,}\b/
     ];
 
-    return patterns.some(pattern => pattern.test(message));
+    return patterns.some(pattern => pattern.test(text));
 }
 
 // ============================================
@@ -636,19 +638,24 @@ function sendMessage(message) {
 
     if (!cleanMessage) return;
 
-    // Revisar información sensible antes de mostrar el mensaje
+    // Bloquear información sensible
     if (containsSensitiveInformation(cleanMessage)) {
 
         addBotMessage(`
-            <p class="font-semibold text-[#072146]">🔒 Protejamos tu información.</p>
-            <p class="mt-2">Tu mensaje parece contener información personal o bancaria sensible.</p>
-            <p class="mt-2">Por seguridad, no compartas contraseñas, códigos de verificación, números completos de tarjetas, documentos ni datos bancarios privados.</p>
-            <p class="mt-2">No necesito esos datos para ayudarte. Escribe nuevamente tu pregunta sin incluir información confidencial.</p>
+            <p class="font-semibold text-red-600">
+                ⚠️ Protege tu información personal.
+            </p>
+            <p class="mt-1">
+                No compartas contraseñas, números de documentos,
+                cuentas bancarias, tarjetas, correos electrónicos
+                ni números telefónicos en este chat.
+            </p>
         `);
 
         chatbotInput.value = "";
         return;
     }
+
 
     addUserMessage(cleanMessage);
     chatbotInput.value = "";
@@ -679,7 +686,7 @@ function sendMessage(message) {
                     </p>
 
                     <p class="mt-2 text-2xl font-bold tracking-wider text-[#004481]">
-                        000 000 0000
+                        313 456 0402
                     </p>
 
                     <p class="mt-2 text-xs text-gray-500">
