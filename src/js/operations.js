@@ -5,46 +5,41 @@ import {
     createTransaction
 } from "./api.js";
 
-//Elementos del formulario entre cuanta propia y a terceros
 const thirdPartyForm = document.getElementById("third-party-form");
 const thirdPartySource = document.getElementById("third-party-source");
 const thirdPartyNumber = document.getElementById("third-party-number");
 const thirdPartyAmount = document.getElementById("third-party-amount");
 const thirdPartyButton = document.getElementById("third-party-button");
 
-// Elementos del formulario entre cuentas propias
 const transferForm = document.getElementById("transfer-form");
 const sourceSelect = document.getElementById("source-account");
 const targetSelect = document.getElementById("target-account");
 const amountInput = document.getElementById("transfer-amount");
 const transferButton = document.getElementById("transfer-button");
 
-// Selector del tipo de transferencia
+const depositForm = document.getElementById("deposit-form");
+const depositAccountSelect = document.getElementById("deposit-account");
+const depositAmountInput = document.getElementById("deposit-amount");
+const depositDescriptionInput = document.getElementById("deposit-description");
+const depositButton = document.getElementById("deposit-button");
+
 const transferTypeSelect = document.getElementById("transfer-type");
 const ownTransferSection = document.getElementById("own-transfer-section");
 const thirdPartySection = document.getElementById("third-party-section");
+const depositSection = document.getElementById("deposit-section");
 
-// Mostrar el formulario según el tipo de transferencia
 transferTypeSelect.addEventListener("change", () => {
-    if (transferTypeSelect.value === "own") {
-        ownTransferSection.classList.remove("hidden");
-        thirdPartySection.classList.add("hidden");
-
-    } else {
-        ownTransferSection.classList.add("hidden");
-        thirdPartySection.classList.remove("hidden");
-    }
+    const selectedType = transferTypeSelect.value;
+    ownTransferSection.classList.toggle("hidden", selectedType !== "own");
+    thirdPartySection.classList.toggle("hidden", selectedType !== "third-party");
+    depositSection.classList.toggle("hidden", selectedType !== "deposit");
 });
 
-// Obtener el usuario que inició sesión
 const storedUser = localStorage.getItem("user") || sessionStorage.getItem("user");
-
 const currentUser = storedUser ? JSON.parse(storedUser) : null;
 
-// Guardar las cuentas del usuario
 let userAccounts = [];
 
-// Formato de dinero colombiano
 function formatCurrency(value) {
     return new Intl.NumberFormat("es-CO", {
         style: "currency",
@@ -53,7 +48,18 @@ function formatCurrency(value) {
     }).format(value);
 }
 
-// Mostrar las cuentas en los selectores
+function generateReference() {
+    const timestamp = Date.now().toString(36).toUpperCase();
+    const randomPart = Math.random().toString(36).substring(2, 6).toUpperCase();
+    return `BDC-DEP-${timestamp}-${randomPart}`;
+}
+
+function escapeHtml(text) {
+    const div = document.createElement("div");
+    div.textContent = text;
+    return div.innerHTML;
+}
+
 async function loadAccounts() {
     try {
         if (!currentUser || !currentUser.id) {
@@ -70,6 +76,9 @@ async function loadAccounts() {
 
         thirdPartySource.innerHTML =
             '<option value="">Selecciona tu cuenta</option>';
+
+        depositAccountSelect.innerHTML =
+            '<option value="">Selecciona una cuenta activa</option>';
 
         userAccounts.forEach((account) => {
             const optionText =
@@ -89,10 +98,15 @@ async function loadAccounts() {
             const thirdPartyOption = document.createElement("option");
             thirdPartyOption.value = account.id;
             thirdPartyOption.textContent = optionText;
-            thirdPartySource.appendChild(thirdPartyOption);
 
+            const depositOption = document.createElement("option");
+            depositOption.value = account.id;
+            depositOption.textContent = optionText;
+
+            thirdPartySource.appendChild(thirdPartyOption);
             sourceSelect.appendChild(sourceOption);
             targetSelect.appendChild(targetOption);
+            depositAccountSelect.appendChild(depositOption);
         });
 
     } catch (error) {
@@ -106,7 +120,6 @@ async function loadAccounts() {
     }
 }
 
-// Realizar transferencia
 transferForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
@@ -115,22 +128,18 @@ transferForm.addEventListener("submit", async (event) => {
         const targetId = targetSelect.value;
         const amount = Number(amountInput.value);
 
-        // Validar que se seleccionen las dos cuentas
         if (!sourceId || !targetId) {
             throw new Error("Debes seleccionar las dos cuentas.");
         }
 
-        // Impedir transferir a la misma cuenta
         if (sourceId === targetId) {
             throw new Error("La cuenta de origen y destino deben ser diferentes.");
         }
 
-        // Validar el monto
         if (!Number.isSafeInteger(amount) || amount <= 0) {
             throw new Error("Ingresa un monto válido mayor que cero.");
         }
 
-        // Buscar las cuentas seleccionadas
         const sourceAccount = userAccounts.find(
             (account) => String(account.id) === sourceId
         );
@@ -143,7 +152,6 @@ transferForm.addEventListener("submit", async (event) => {
             throw new Error("No se encontraron las cuentas seleccionadas.");
         }
 
-        // Impedir operaciones con cuentas bloqueadas
         if (
             sourceAccount.status !== "active" ||
             targetAccount.status !== "active"
@@ -151,16 +159,13 @@ transferForm.addEventListener("submit", async (event) => {
             throw new Error("No puedes transferir usando cuentas bloqueadas.");
         }
 
-        // Validar saldo suficiente
         if (Number(sourceAccount.balance) < amount) {
             throw new Error("No tienes saldo suficiente en la cuenta de origen.");
         }
 
-        // Calcular los nuevos saldos
         const sourceBalance = Number(sourceAccount.balance) - amount;
         const targetBalance = Number(targetAccount.balance) + amount;
 
-        // Pedir confirmación
         const confirmation = await Swal.fire({
             icon: "question",
             title: "¿Confirmar transferencia?",
@@ -186,7 +191,6 @@ transferForm.addEventListener("submit", async (event) => {
 
         const transactionDate = new Date().toISOString();
 
-        // Actualizar el saldo de ambas cuentas
         await Promise.all([
             updateAccount(sourceAccount.id, {
                 balance: sourceBalance
@@ -196,7 +200,6 @@ transferForm.addEventListener("submit", async (event) => {
             })
         ]);
 
-        // Registrar el egreso
         await createTransaction({
             accountId: sourceAccount.id,
             type: "transfer_out",
@@ -207,7 +210,6 @@ transferForm.addEventListener("submit", async (event) => {
             date: transactionDate
         });
 
-        // Registrar el ingreso
         await createTransaction({
             accountId: targetAccount.id,
             type: "transfer_in",
@@ -218,10 +220,8 @@ transferForm.addEventListener("submit", async (event) => {
             date: transactionDate
         });
 
-        // Actualizar las cuentas mostradas
         await loadAccounts();
 
-        // Limpiar el formulario
         transferForm.reset();
 
         await Swal.fire({
@@ -248,10 +248,6 @@ transferForm.addEventListener("submit", async (event) => {
     }
 });
 
-// Cargar las cuentas al entrar a la página
-loadAccounts();
-
-// Realizar transferencia a terceros
 thirdPartyForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
@@ -260,7 +256,6 @@ thirdPartyForm.addEventListener("submit", async (event) => {
         const accountNumber = thirdPartyNumber.value.trim();
         const amount = Number(thirdPartyAmount.value);
 
-        // Validar los campos
         if (!sourceId || !accountNumber || !amount) {
             throw new Error("Debes completar todos los campos.");
         }
@@ -273,7 +268,6 @@ thirdPartyForm.addEventListener("submit", async (event) => {
             throw new Error("El monto debe ser un número entero mayor que cero.");
         }
 
-        // Buscar la cuenta de origen
         const sourceAccount = userAccounts.find(
             (account) => String(account.id) === sourceId
         );
@@ -286,7 +280,6 @@ thirdPartyForm.addEventListener("submit", async (event) => {
             throw new Error("Tu cuenta de origen está bloqueada.");
         }
 
-        // Buscar la cuenta destino por su número
         const accountsFound = await getAccountByNumber(accountNumber);
 
         const targetAccount = Array.isArray(accountsFound)
@@ -297,33 +290,27 @@ thirdPartyForm.addEventListener("submit", async (event) => {
             throw new Error("No existe una cuenta con ese número.");
         }
 
-        // Impedir enviar dinero a la misma cuenta
         if (String(sourceAccount.id) === String(targetAccount.id)) {
             throw new Error("No puedes transferir a la misma cuenta de origen.");
         }
 
-        // Comprobar que sea una cuenta de otra persona
         if (String(targetAccount.userId) === String(currentUser.id)) {
             throw new Error(
                 "Esta cuenta también te pertenece. Utiliza la transferencia entre tus propias cuentas."
             );
         }
 
-        // Validar que la cuenta destino esté activa
         if (targetAccount.status !== "active") {
             throw new Error("La cuenta del destinatario está bloqueada.");
         }
 
-        // Validar saldo suficiente
         if (Number(sourceAccount.balance) < amount) {
             throw new Error("No tienes saldo suficiente para esta transferencia.");
         }
 
-        // Calcular los nuevos saldos
         const sourceBalance = Number(sourceAccount.balance) - amount;
         const targetBalance = Number(targetAccount.balance) + amount;
 
-        // Mostrar resumen y pedir confirmación
         const confirmation = await Swal.fire({
             icon: "question",
             title: "Confirmar transferencia",
@@ -351,7 +338,6 @@ thirdPartyForm.addEventListener("submit", async (event) => {
 
         const transactionDate = new Date().toISOString();
 
-        // Actualizar los saldos de las dos cuentas
         await Promise.all([
             updateAccount(sourceAccount.id, {
                 balance: sourceBalance
@@ -361,7 +347,6 @@ thirdPartyForm.addEventListener("submit", async (event) => {
             })
         ]);
 
-        // Registrar el egreso en la cuenta de origen
         await createTransaction({
             accountId: sourceAccount.id,
             type: "transfer_out",
@@ -372,7 +357,6 @@ thirdPartyForm.addEventListener("submit", async (event) => {
             date: transactionDate
         });
 
-        // Registrar el ingreso en la cuenta destino
         await createTransaction({
             accountId: targetAccount.id,
             type: "transfer_in",
@@ -383,13 +367,10 @@ thirdPartyForm.addEventListener("submit", async (event) => {
             date: transactionDate
         });
 
-        // Actualizar las cuentas propias mostradas
         await loadAccounts();
 
-        // Limpiar el formulario
         thirdPartyForm.reset();
 
-        // Mostrar comprobante
         await Swal.fire({
             icon: "success",
             title: "¡Transferencia realizada!",
@@ -422,3 +403,129 @@ thirdPartyForm.addEventListener("submit", async (event) => {
     }
 });
 
+depositForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    try {
+        const targetId = depositAccountSelect.value;
+        const rawAmount = Number(depositAmountInput.value);
+        const description =
+            depositDescriptionInput.value.trim() || "Depósito a cuenta propia";
+
+        if (!targetId) {
+            throw new Error("Debes seleccionar una cuenta de destino.");
+        }
+
+        if (!Number.isFinite(rawAmount) || rawAmount <= 0) {
+            throw new Error("Ingresa un monto numérico mayor que cero.");
+        }
+
+        const amount = Math.round(rawAmount * 100) / 100;
+
+        const targetAccount = userAccounts.find(
+            (account) => String(account.id) === targetId
+        );
+
+        if (!targetAccount || String(targetAccount.userId) !== String(currentUser.id)) {
+            throw new Error("No se encontró la cuenta seleccionada.");
+        }
+
+        if (targetAccount.status !== "active") {
+            throw new Error("No puedes depositar en una cuenta bloqueada o inactiva.");
+        }
+
+        const previousBalance = Number(targetAccount.balance);
+        const newBalance = Math.round((previousBalance + amount) * 100) / 100;
+        const maskedAccount = `****${String(targetAccount.number).slice(-4)}`;
+
+        const confirmation = await Swal.fire({
+            icon: "question",
+            title: "Confirmar depósito",
+            html: `
+                <div class="text-left space-y-1">
+                    <p><strong>Cuenta destino:</strong> ${maskedAccount}</p>
+                    <p><strong>Valor a depositar:</strong> ${formatCurrency(amount)}</p>
+                    <p><strong>Saldo actual:</strong> ${formatCurrency(previousBalance)}</p>
+                    <p><strong>Nuevo saldo:</strong> ${formatCurrency(newBalance)}</p>
+                    <p><strong>Descripción:</strong> ${escapeHtml(description)}</p>
+                </div>
+                <p class="mt-3">¿Deseas confirmar este depósito?</p>
+            `,
+            showCancelButton: true,
+            confirmButtonText: "Sí, depositar",
+            cancelButtonText: "Cancelar",
+            confirmButtonColor: "#004481",
+            reverseButtons: true
+        });
+
+        if (!confirmation.isConfirmed) {
+            return;
+        }
+
+        depositButton.disabled = true;
+        depositButton.textContent = "Procesando...";
+
+        const transactionDate = new Date().toISOString();
+        const reference = generateReference();
+
+        await updateAccount(targetAccount.id, {
+            balance: newBalance
+        });
+
+        try {
+            await createTransaction({
+                accountId: targetAccount.id,
+                type: "deposit",
+                amount: amount,
+                description: description,
+                targetAccount: String(targetAccount.number),
+                balanceAfter: newBalance,
+                date: transactionDate,
+                reference: reference
+            });
+        } catch (transactionError) {
+            await updateAccount(targetAccount.id, {
+                balance: previousBalance
+            });
+            throw transactionError;
+        }
+
+        await loadAccounts();
+
+        depositForm.reset();
+
+        await Swal.fire({
+            icon: "success",
+            title: "¡Depósito exitoso!",
+            html: `
+                <div class="text-left space-y-1">
+                    <p><strong>Comprobante de depósito</strong></p>
+                    <p><strong>Referencia:</strong> ${reference}</p>
+                    <p><strong>Fecha:</strong> ${new Date(transactionDate).toLocaleString("es-CO")}</p>
+                    <p><strong>Cuenta destino:</strong> ${maskedAccount}</p>
+                    <p><strong>Valor depositado:</strong> ${formatCurrency(amount)}</p>
+                    <p><strong>Nuevo saldo:</strong> ${formatCurrency(newBalance)}</p>
+                    <p><strong>Descripción:</strong> ${escapeHtml(description)}</p>
+                    <p><strong>Estado:</strong> Exitosa</p>
+                </div>
+            `,
+            confirmButtonText: "Aceptar",
+            confirmButtonColor: "#004481"
+        });
+
+    } catch (error) {
+        console.error("Error en el depósito:", error);
+
+        await Swal.fire({
+            icon: "error",
+            title: "No se pudo realizar el depósito",
+            text: error.message
+        });
+
+    } finally {
+        depositButton.disabled = false;
+        depositButton.textContent = "Depositar dinero";
+    }
+});
+
+loadAccounts();
