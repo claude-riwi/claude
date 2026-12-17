@@ -1,8 +1,8 @@
 import { getAccountsByUser, getTransactions } from "./api.js";
 
-// ============================================
+// ==========================================
 // OBTENER EL USUARIO QUE INICIÓ SESIÓN
-// ============================================
+// ==========================================
 
 const storedUser = JSON.parse(
   localStorage.getItem("user") ||
