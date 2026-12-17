@@ -62,7 +62,7 @@
       "userId": 1,
       "number": "4001234567",
       "type": "savings",
-      "balance": 1500000,
+      "balance": 1000000,
       "status": "active",
       "createdAt": "2026-12-01T10:15:00Z"
     },
@@ -71,7 +71,7 @@
       "userId": 1,
       "number": "4001234568",
       "type": "checking",
-      "balance": 500000,
+      "balance": 1000000,
       "status": "active",
       "createdAt": "2026-12-01T10:16:00Z"
     },
@@ -80,7 +80,7 @@
       "userId": 1,
       "number": "4001234569",
       "type": "savings",
-      "balance": 550000,
+      "balance": 1050000,
       "status": "active",
       "createdAt": "2026-12-01T10:17:00Z"
     },
@@ -142,10 +142,19 @@
       "userId": 1,
       "number": "4004394379",
       "type": "checking",
-      "balance": 0,
+      "balance": 500000,
       "status": "active",
       "createdAt": "2026-12-12T02:15:29.327Z",
       "id": 10
+    },
+    {
+      "userId": 1,
+      "number": "4007946141",
+      "type": "checking",
+      "balance": 0,
+      "status": "active",
+      "createdAt": "2026-12-16T23:37:29.703Z",
+      "id": 11
     }
   ],
   "transactions": [
@@ -408,6 +417,36 @@
       "balanceAfter": 400000,
       "date": "2026-12-16T01:38:00.747Z",
       "id": 26
+    },
+    {
+      "accountId": 1,
+      "type": "transfer_out",
+      "amount": 500000,
+      "description": "Transferencia entre cuentas propias",
+      "targetAccount": "4001234569",
+      "balanceAfter": 1000000,
+      "date": "2026-12-16T23:38:59.584Z",
+      "id": 27
+    },
+    {
+      "accountId": 1,
+      "type": "transfer_out",
+      "amount": 500000,
+      "description": "Transferencia entre cuentas propias",
+      "targetAccount": "4001234569",
+      "balanceAfter": 1000000,
+      "date": "2026-12-16T23:38:59.584Z",
+      "id": 28
+    },
+    {
+      "accountId": 3,
+      "type": "transfer_in",
+      "amount": 500000,
+      "description": "Transferencia entre cuentas propias",
+      "targetAccount": "4001234567",
+      "balanceAfter": 1050000,
+      "date": "2026-12-16T23:38:59.584Z",
+      "id": 29
     }
   ]
 }
