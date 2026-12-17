@@ -7,7 +7,7 @@
       "birthDate": "1998-05-14",
       "email": "laura@correo.com",
       "phone": "3000000001",
-      "password": "Demo1234*",
+      "password": "a97d2ace39e4e208d8da9ef307893f4383c035025319eb00ca0e5d3d6f4f87c8",
       "role": "client",
       "createdAt": "2026-12-01T10:00:00Z"
     },
@@ -18,7 +18,7 @@
       "birthDate": "1995-08-20",
       "email": "carlos@correo.com",
       "phone": "3000000002",
-      "password": "Demo1234*",
+      "password": "a97d2ace39e4e208d8da9ef307893f4383c035025319eb00ca0e5d3d6f4f87c8",
       "role": "client",
       "createdAt": "2026-12-01T10:05:00Z"
     },
@@ -29,7 +29,7 @@
       "birthDate": "2010-03-15",
       "email": "sofia@correo.com",
       "phone": "3000000003",
-      "password": "Demo1234*",
+      "password": "a97d2ace39e4e208d8da9ef307893f4383c035025319eb00ca0e5d3d6f4f87c8",
       "role": "client",
       "createdAt": "2026-12-01T10:10:00Z"
     },
@@ -39,7 +39,7 @@
       "birthDate": "2005-07-04",
       "email": "julianacastellarpretel@gmail.com",
       "phone": "3162345678",
-      "password": "julito03*",
+      "password": "4df27f9aa746145f9caedc1fb47cd0de85b8539d5494605e0bb4eee69f6b41fd",
       "role": "client",
       "createdAt": "2026-12-11T17:11:20.005Z",
       "id": 4
@@ -50,7 +50,7 @@
       "birthDate": "2005-03-02",
       "email": "3rwerwe@gmail.com",
       "phone": "234567890",
-      "password": "julito03*",
+      "password": "4df27f9aa746145f9caedc1fb47cd0de85b8539d5494605e0bb4eee69f6b41fd",
       "role": "client",
       "createdAt": "2026-12-12T01:48:39.919Z",
       "id": 5

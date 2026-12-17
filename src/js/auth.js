@@ -1,61 +1,61 @@
-
 import { getUserByDocument } from "./api.js";
+import { verifyPassword } from "./crypto.js";
 
-// Formulario de inicio de sesión
 const loginForm = document.getElementById("login-form");
 
-// Iniciar sesión
 if (loginForm) {
-  loginForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
+    loginForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
 
-    const documentNumber = document
-      .getElementById("documento")
-      .value.trim();
+        const documentNumber = document
+            .getElementById("documento")
+            .value.trim();
 
-    const password = document
-      .getElementById("password")
-      .value;
+        const password = document
+            .getElementById("password")
+            .value;
 
-    try {
-      const users = await getUserByDocument(documentNumber);
+        try {
+            const users = await getUserByDocument(documentNumber);
 
-      const user = users.find(
-        (item) => item.password === password
-      );
+            let user = null;
+            for (const item of users) {
+                if (await verifyPassword(password, item.password)) {
+                    user = item;
+                    break;
+                }
+            }
 
-      if (!user) {
-        Swal.fire({
-          icon: "error",
-          title: "Datos incorrectos",
-          text: "Verifica tu documento y contraseña.",
-        });
+            if (!user) {
+                Swal.fire({
+                    icon: "error",
+                    title: "Datos incorrectos",
+                    text: "Verifica tu documento y contraseña.",
+                });
 
-        return;
-      }
+                return;
+            }
 
-      // Guardar la sesión sin almacenar la contraseña
-      const loggedUser = {
-        id: user.id,
-        name: user.name,
-        document: user.document,
-        email: user.email,
-        role: user.role,
-      };
+            const loggedUser = {
+                id: user.id,
+                name: user.name,
+                document: user.document,
+                email: user.email,
+                role: user.role,
+            };
 
-      localStorage.setItem("user", JSON.stringify(loggedUser));
+            localStorage.setItem("user", JSON.stringify(loggedUser));
 
-      // Redirigir al dashboard
-      window.location.href = "./src/pages/dashboard.html";
+            window.location.href = "./src/pages/dashboard.html";
 
-    } catch (error) {
-      console.error("Error al iniciar sesión:", error);
+        } catch (error) {
+            console.error("Error al iniciar sesión:", error);
 
-      Swal.fire({
-        icon: "error",
-        title: "Error de conexión",
-        text: "No se pudo conectar con el servidor.",
-      });
-    }
-  });
+            Swal.fire({
+                icon: "error",
+                title: "Error de conexión",
+                text: "No se pudo conectar con el servidor.",
+            });
+        }
+    });
 }
