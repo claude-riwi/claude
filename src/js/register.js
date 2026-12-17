@@ -3,6 +3,7 @@ import {
     getUserByDocument,
     createUser
 } from "./api.js";
+import { hashPassword } from "./crypto.js";
 
 const formulario = document.getElementById("formRegistro");
 const fechaNacimiento = document.getElementById("fechaNacimiento");
@@ -79,13 +80,15 @@ formulario.addEventListener("submit", async function(event) {
             return;
         }
 
+        const passwordHash = await hashPassword(password);
+
         const nuevoUsuario = {
             name: nombre,
             document: documento,
             birthDate: fecha,
             email: correo,
             phone: telefono,
-            password: password,
+            password: passwordHash,
             role: "client",
             createdAt: new Date().toISOString()
         };

@@ -7,7 +7,7 @@
       "birthDate": "1998-05-14",
       "email": "laura@correo.com",
       "phone": "3000000001",
-      "password": "Demo1234*",
+      "password": "a97d2ace39e4e208d8da9ef307893f4383c035025319eb00ca0e5d3d6f4f87c8",
       "role": "client",
       "createdAt": "2026-12-01T10:00:00Z"
     },
@@ -18,7 +18,7 @@
       "birthDate": "1995-08-20",
       "email": "carlos@correo.com",
       "phone": "3000000002",
-      "password": "Demo1234*",
+      "password": "a97d2ace39e4e208d8da9ef307893f4383c035025319eb00ca0e5d3d6f4f87c8",
       "role": "client",
       "createdAt": "2026-12-01T10:05:00Z"
     },
@@ -29,7 +29,7 @@
       "birthDate": "2010-03-15",
       "email": "sofia@correo.com",
       "phone": "3000000003",
-      "password": "Demo1234*",
+      "password": "a97d2ace39e4e208d8da9ef307893f4383c035025319eb00ca0e5d3d6f4f87c8",
       "role": "client",
       "createdAt": "2026-12-01T10:10:00Z"
     },
@@ -39,7 +39,7 @@
       "birthDate": "2005-07-04",
       "email": "julianacastellarpretel@gmail.com",
       "phone": "3162345678",
-      "password": "julito03*",
+      "password": "4df27f9aa746145f9caedc1fb47cd0de85b8539d5494605e0bb4eee69f6b41fd",
       "role": "client",
       "createdAt": "2026-12-11T17:11:20.005Z",
       "id": 4
@@ -50,7 +50,7 @@
       "birthDate": "2005-03-02",
       "email": "3rwerwe@gmail.com",
       "phone": "234567890",
-      "password": "julito03*",
+      "password": "4df27f9aa746145f9caedc1fb47cd0de85b8539d5494605e0bb4eee69f6b41fd",
       "role": "client",
       "createdAt": "2026-12-12T01:48:39.919Z",
       "id": 5
@@ -62,7 +62,7 @@
       "userId": 1,
       "number": "4001234567",
       "type": "savings",
-      "balance": 1500000,
+      "balance": 1000000,
       "status": "active",
       "createdAt": "2026-12-01T10:15:00Z"
     },
@@ -71,7 +71,7 @@
       "userId": 1,
       "number": "4001234568",
       "type": "checking",
-      "balance": 500000,
+      "balance": 1000000,
       "status": "active",
       "createdAt": "2026-12-01T10:16:00Z"
     },
@@ -80,7 +80,7 @@
       "userId": 1,
       "number": "4001234569",
       "type": "savings",
-      "balance": 550000,
+      "balance": 1050000,
       "status": "active",
       "createdAt": "2026-12-01T10:17:00Z"
     },
@@ -142,10 +142,19 @@
       "userId": 1,
       "number": "4004394379",
       "type": "checking",
-      "balance": 0,
+      "balance": 500000,
       "status": "active",
       "createdAt": "2026-12-12T02:15:29.327Z",
       "id": 10
+    },
+    {
+      "userId": 1,
+      "number": "4007946141",
+      "type": "checking",
+      "balance": 0,
+      "status": "active",
+      "createdAt": "2026-12-16T23:37:29.703Z",
+      "id": 11
     }
   ],
   "transactions": [
@@ -408,6 +417,36 @@
       "balanceAfter": 400000,
       "date": "2026-12-16T01:38:00.747Z",
       "id": 26
+    },
+    {
+      "accountId": 1,
+      "type": "transfer_out",
+      "amount": 500000,
+      "description": "Transferencia entre cuentas propias",
+      "targetAccount": "4001234569",
+      "balanceAfter": 1000000,
+      "date": "2026-12-16T23:38:59.584Z",
+      "id": 27
+    },
+    {
+      "accountId": 1,
+      "type": "transfer_out",
+      "amount": 500000,
+      "description": "Transferencia entre cuentas propias",
+      "targetAccount": "4001234569",
+      "balanceAfter": 1000000,
+      "date": "2026-12-16T23:38:59.584Z",
+      "id": 28
+    },
+    {
+      "accountId": 3,
+      "type": "transfer_in",
+      "amount": 500000,
+      "description": "Transferencia entre cuentas propias",
+      "targetAccount": "4001234567",
+      "balanceAfter": 1050000,
+      "date": "2026-12-16T23:38:59.584Z",
+      "id": 29
     }
   ]
 }
