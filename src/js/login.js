@@ -1,4 +1,5 @@
 import { getUserByEmail } from "./api.js";
+import { verifyPassword } from "./crypto.js";
 
 const formulario = document.getElementById("formularioLogin");
 const botonLogin = document.getElementById("botonLogin");
@@ -25,7 +26,7 @@ formulario.addEventListener("submit", async function (event) {
 
     let usuarioEncontrado = null;
     for (let i = 0; i < usuarios.length; i++) {
-        if (usuarios[i].password === contrasena) {
+        if (await verifyPassword(contrasena, usuarios[i].password)) {
             usuarioEncontrado = usuarios[i];
             break;
         }
@@ -42,7 +43,6 @@ formulario.addEventListener("submit", async function (event) {
     }
 
     try {
-        // Guardamos los datos básicos para la sesión, nunca la contraseña.
         sessionStorage.setItem(
             "user",
             JSON.stringify({
