@@ -25,10 +25,26 @@ const targetSelect = document.getElementById("target-account");
 const amountInput = document.getElementById("transfer-amount");
 const transferButton = document.getElementById("transfer-button");
 
-// Selector del tipo de transferencia
+// Depósitos a cuenta propia
+const depositForm = document.getElementById("deposit-form");
+const depositAccountSelect = document.getElementById("deposit-account");
+const depositAmountInput = document.getElementById("deposit-amount");
+const depositDescriptionInput = document.getElementById("deposit-description");
+const depositButton = document.getElementById("deposit-button");
+
+// Retiros de dinero
+const withdrawalForm = document.getElementById("withdrawal-form");
+const withdrawalAccountSelect = document.getElementById("withdrawal-account");
+const withdrawalAmountInput = document.getElementById("withdrawal-amount");
+const withdrawalDescriptionInput = document.getElementById("withdrawal-description");
+const withdrawalButton = document.getElementById("withdrawal-button");
+
+// Selector del tipo de operación
 const transferTypeSelect = document.getElementById("transfer-type");
 const ownTransferSection = document.getElementById("own-transfer-section");
 const thirdPartySection = document.getElementById("third-party-section");
+const depositSection = document.getElementById("deposit-section");
+const withdrawalSection = document.getElementById("withdrawal-section");
 
 // ============================================
 // GENERAR NÚMERO DE COMPROBANTE
@@ -41,6 +57,18 @@ function generateReceiptNumber() {
         .padStart(3, "0");
 
     return `TRX-${timestamp}-${randomNumber}`;
+}
+
+function generateReference(prefix = "DEP") {
+    const timestamp = Date.now().toString(36).toUpperCase();
+    const randomPart = Math.random().toString(36).substring(2, 6).toUpperCase();
+    return `BDC-${prefix}-${timestamp}-${randomPart}`;
+}
+
+function escapeHtml(text) {
+    const div = document.createElement("div");
+    div.textContent = text;
+    return div.innerHTML;
 }
 
 // ============================================
@@ -71,24 +99,20 @@ function formatCurrency(value) {
 }
 
 // ============================================
-// CAMBIAR EL TIPO DE TRANSFERENCIA
+// CAMBIAR EL TIPO DE OPERACIÓN
 // ============================================
 
-transferTypeSelect.addEventListener("change", () => {
+function updateVisibleOperationSection() {
+    const selectedType = transferTypeSelect.value;
 
-    if (transferTypeSelect.value === "own") {
+    ownTransferSection.classList.toggle("hidden", selectedType !== "own");
+    thirdPartySection.classList.toggle("hidden", selectedType !== "third-party");
+    depositSection.classList.toggle("hidden", selectedType !== "deposit");
+    withdrawalSection.classList.toggle("hidden", selectedType !== "withdrawal");
+}
 
-        ownTransferSection.classList.remove("hidden");
-        thirdPartySection.classList.add("hidden");
-
-    } else {
-
-        ownTransferSection.classList.add("hidden");
-        thirdPartySection.classList.remove("hidden");
-
-    }
-
-});
+transferTypeSelect.addEventListener("change", updateVisibleOperationSection);
+updateVisibleOperationSection();
 
 // ============================================
 // CARGAR LAS CUENTAS DEL USUARIO
@@ -113,6 +137,12 @@ async function loadAccounts() {
         thirdPartySource.innerHTML =
             '<option value="">Selecciona tu cuenta</option>';
 
+        depositAccountSelect.innerHTML =
+            '<option value="">Selecciona una cuenta activa</option>';
+
+        withdrawalAccountSelect.innerHTML =
+            '<option value="">Selecciona una cuenta activa</option>';
+
         userAccounts.forEach((account) => {
 
             const optionText =
@@ -133,10 +163,20 @@ async function loadAccounts() {
             thirdPartyOption.value = account.id;
             thirdPartyOption.textContent = optionText;
 
+            const depositOption = document.createElement("option");
+            depositOption.value = account.id;
+            depositOption.textContent = optionText;
+
+            const withdrawalOption = document.createElement("option");
+            withdrawalOption.value = account.id;
+            withdrawalOption.textContent = optionText;
+
             thirdPartySource.appendChild(thirdPartyOption);
 
             sourceSelect.appendChild(sourceOption);
             targetSelect.appendChild(targetOption);
+            depositAccountSelect.appendChild(depositOption);
+            withdrawalAccountSelect.appendChild(withdrawalOption);
 
         });
 
@@ -367,7 +407,7 @@ transferForm.addEventListener("submit", async (event) => {
     } finally {
 
         transferButton.disabled = false;
-        transferButton.textContent = "Continuar transferencia";
+        transferButton.textContent = "Transferir";
 
     }
 
@@ -638,4 +678,273 @@ thirdPartyForm.addEventListener("submit", async (event) => {
 
     }
 
+});
+
+// ============================================
+// DEPÓSITO A CUENTA PROPIA
+// ============================================
+
+// [FLUJO 3: DEPÓSITO] Valida cuenta activa y monto -> SweetAlert2 -> PATCH cuenta -> POST deposit (con rollback si falla) -> Comprobante
+depositForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    try {
+        const targetId = depositAccountSelect.value;
+        const rawAmount = Number(depositAmountInput.value);
+        const description =
+            depositDescriptionInput.value.trim() || "Depósito a cuenta propia";
+
+        if (!targetId) {
+            throw new Error("Debes seleccionar una cuenta de destino.");
+        }
+
+        if (!Number.isFinite(rawAmount) || rawAmount <= 0) {
+            throw new Error("Ingresa un monto numérico mayor que cero.");
+        }
+
+        const amount = Math.round(rawAmount * 100) / 100;
+
+        const targetAccount = userAccounts.find(
+            (account) => String(account.id) === targetId
+        );
+
+        if (!targetAccount || String(targetAccount.userId) !== String(currentUser.id)) {
+            throw new Error("No se encontró la cuenta seleccionada.");
+        }
+
+        if (targetAccount.status !== "active") {
+            throw new Error("No puedes depositar en una cuenta bloqueada o inactiva.");
+        }
+
+        const previousBalance = Number(targetAccount.balance);
+        const newBalance = Math.round((previousBalance + amount) * 100) / 100;
+        const maskedAccount = `****${String(targetAccount.number).slice(-4)}`;
+
+        const confirmation = await Swal.fire({
+            icon: "question",
+            title: "Confirmar depósito",
+            html: `
+                <div class="text-left space-y-1">
+                    <p><strong>Cuenta destino:</strong> ${maskedAccount}</p>
+                    <p><strong>Valor a depositar:</strong> ${formatCurrency(amount)}</p>
+                    <p><strong>Saldo actual:</strong> ${formatCurrency(previousBalance)}</p>
+                    <p><strong>Nuevo saldo:</strong> ${formatCurrency(newBalance)}</p>
+                    <p><strong>Descripción:</strong> ${escapeHtml(description)}</p>
+                </div>
+                <p class="mt-3">¿Deseas confirmar este depósito?</p>
+            `,
+            showCancelButton: true,
+            confirmButtonText: "Sí, depositar",
+            cancelButtonText: "Cancelar",
+            confirmButtonColor: "#004481",
+            reverseButtons: true
+        });
+
+        if (!confirmation.isConfirmed) {
+            return;
+        }
+
+        depositButton.disabled = true;
+        depositButton.textContent = "Procesando...";
+
+        const transactionDate = new Date().toISOString();
+        const reference = generateReference("DEP");
+
+        await updateAccount(targetAccount.id, {
+            balance: newBalance
+        });
+
+        try {
+            await createTransaction({
+                accountId: targetAccount.id,
+                type: "deposit",
+                amount: amount,
+                description: description,
+                targetAccount: String(targetAccount.number),
+                balanceAfter: newBalance,
+                date: transactionDate,
+                reference: reference,
+                receiptNumber: reference,
+                status: "Exitosa"
+            });
+        } catch (transactionError) {
+            await updateAccount(targetAccount.id, {
+                balance: previousBalance
+            });
+            throw transactionError;
+        }
+
+        await loadAccounts();
+
+        depositForm.reset();
+
+        await Swal.fire({
+            icon: "success",
+            title: "¡Depósito exitoso!",
+            html: `
+                <div class="text-left space-y-1">
+                    <p><strong>Comprobante de depósito</strong></p>
+                    <p><strong>Referencia:</strong> ${reference}</p>
+                    <p><strong>Fecha:</strong> ${new Date(transactionDate).toLocaleString("es-CO")}</p>
+                    <p><strong>Cuenta destino:</strong> ${maskedAccount}</p>
+                    <p><strong>Valor depositado:</strong> ${formatCurrency(amount)}</p>
+                    <p><strong>Nuevo saldo:</strong> ${formatCurrency(newBalance)}</p>
+                    <p><strong>Descripción:</strong> ${escapeHtml(description)}</p>
+                    <p><strong>Estado:</strong> Exitosa</p>
+                </div>
+            `,
+            confirmButtonText: "Aceptar",
+            confirmButtonColor: "#004481"
+        });
+
+    } catch (error) {
+        console.error("Error en el depósito:", error);
+
+        await Swal.fire({
+            icon: "error",
+            title: "No se pudo realizar el depósito",
+            text: error.message
+        });
+
+    } finally {
+        depositButton.disabled = false;
+        depositButton.textContent = "Depositar dinero";
+    }
+});
+
+// ============================================
+// RETIRO DE DINERO
+// ============================================
+
+// [FLUJO 4: RETIRO] Valida cuenta activa y fondos -> SweetAlert2 -> PATCH cuenta -> POST withdrawal (con rollback si falla) -> Comprobante
+withdrawalForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    try {
+        const sourceId = withdrawalAccountSelect.value;
+        const rawAmount = Number(withdrawalAmountInput.value);
+        const description =
+            withdrawalDescriptionInput.value.trim() || "Retiro de dinero";
+
+        if (!sourceId) {
+            throw new Error("Debes seleccionar una cuenta de origen.");
+        }
+
+        if (!Number.isFinite(rawAmount) || rawAmount <= 0) {
+            throw new Error("Ingresa un monto numérico mayor que cero.");
+        }
+
+        const amount = Math.round(rawAmount * 100) / 100;
+
+        const sourceAccount = userAccounts.find(
+            (account) => String(account.id) === sourceId
+        );
+
+        if (!sourceAccount || String(sourceAccount.userId) !== String(currentUser.id)) {
+            throw new Error("No se encontró la cuenta seleccionada.");
+        }
+
+        if (sourceAccount.status !== "active") {
+            throw new Error("No puedes retirar de una cuenta bloqueada o inactiva.");
+        }
+
+        const previousBalance = Number(sourceAccount.balance);
+
+        if (amount > previousBalance) {
+            throw new Error("No tienes fondos suficientes en la cuenta seleccionada.");
+        }
+
+        const newBalance = Math.round((previousBalance - amount) * 100) / 100;
+        const maskedAccount = `****${String(sourceAccount.number).slice(-4)}`;
+
+        const confirmation = await Swal.fire({
+            icon: "question",
+            title: "Confirmar retiro",
+            html: `
+                <div class="text-left space-y-1">
+                    <p><strong>Cuenta origen:</strong> ${maskedAccount}</p>
+                    <p><strong>Valor a retirar:</strong> ${formatCurrency(amount)}</p>
+                    <p><strong>Saldo actual:</strong> ${formatCurrency(previousBalance)}</p>
+                    <p><strong>Nuevo saldo:</strong> ${formatCurrency(newBalance)}</p>
+                    <p><strong>Descripción:</strong> ${escapeHtml(description)}</p>
+                </div>
+                <p class="mt-3">¿Deseas confirmar este retiro?</p>
+            `,
+            showCancelButton: true,
+            confirmButtonText: "Sí, retirar",
+            cancelButtonText: "Cancelar",
+            confirmButtonColor: "#072146",
+            reverseButtons: true
+        });
+
+        if (!confirmation.isConfirmed) {
+            return;
+        }
+
+        withdrawalButton.disabled = true;
+        withdrawalButton.textContent = "Procesando...";
+
+        const transactionDate = new Date().toISOString();
+        const reference = generateReference("RET");
+
+        await updateAccount(sourceAccount.id, {
+            balance: newBalance
+        });
+
+        try {
+            await createTransaction({
+                accountId: sourceAccount.id,
+                type: "withdrawal",
+                amount: amount,
+                description: description,
+                targetAccount: String(sourceAccount.number),
+                balanceAfter: newBalance,
+                date: transactionDate,
+                reference: reference,
+                receiptNumber: reference,
+                status: "Exitosa"
+            });
+        } catch (transactionError) {
+            await updateAccount(sourceAccount.id, {
+                balance: previousBalance
+            });
+            throw transactionError;
+        }
+
+        await loadAccounts();
+
+        withdrawalForm.reset();
+
+        await Swal.fire({
+            icon: "success",
+            title: "¡Retiro exitoso!",
+            html: `
+                <div class="text-left space-y-1">
+                    <p><strong>Comprobante de retiro</strong></p>
+                    <p><strong>Referencia:</strong> ${reference}</p>
+                    <p><strong>Fecha:</strong> ${new Date(transactionDate).toLocaleString("es-CO")}</p>
+                    <p><strong>Cuenta origen:</strong> ${maskedAccount}</p>
+                    <p><strong>Valor retirado:</strong> ${formatCurrency(amount)}</p>
+                    <p><strong>Nuevo saldo:</strong> ${formatCurrency(newBalance)}</p>
+                    <p><strong>Descripción:</strong> ${escapeHtml(description)}</p>
+                    <p><strong>Estado:</strong> Exitosa</p>
+                </div>
+            `,
+            confirmButtonText: "Aceptar",
+            confirmButtonColor: "#072146"
+        });
+
+    } catch (error) {
+        console.error("Error en el retiro:", error);
+
+        await Swal.fire({
+            icon: "error",
+            title: "No se pudo realizar el retiro",
+            text: error.message
+        });
+
+    } finally {
+        withdrawalButton.disabled = false;
+        withdrawalButton.textContent = "Retirar dinero";
+    }
 });
