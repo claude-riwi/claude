@@ -1,5 +1,5 @@
 {
-  "users": [
+ "users": [
     {
       "id": 1,
       "name": "Laura Gómez",
@@ -7,7 +7,7 @@
       "birthDate": "1998-05-14",
       "email": "laura@correo.com",
       "phone": "3000000001",
-      "password": "a97d2ace39e4e208d8da9ef307893f4383c035025319eb00ca0e5d3d6f4f87c8",
+      "password": "pbkdf2_sha256$600000$736880844078f956e12671141eef3518$ff82ad8608669658c844c2ab0c019dedf2bf67b65fc833d2e02f49782374d661",
       "role": "client",
       "createdAt": "2026-12-01T10:00:00Z"
     },
@@ -18,7 +18,7 @@
       "birthDate": "1995-08-20",
       "email": "carlos@correo.com",
       "phone": "3000000002",
-      "password": "a97d2ace39e4e208d8da9ef307893f4383c035025319eb00ca0e5d3d6f4f87c8",
+      "password": "pbkdf2_sha256$600000$df33709a99a059bcc43a56aa15d86534$f3828043f4f3a531a5273af0ae5a762beb7033495053bb06e92bd277fd392ec0",
       "role": "client",
       "createdAt": "2026-12-01T10:05:00Z"
     },
@@ -29,7 +29,7 @@
       "birthDate": "2010-03-15",
       "email": "sofia@correo.com",
       "phone": "3000000003",
-      "password": "a97d2ace39e4e208d8da9ef307893f4383c035025319eb00ca0e5d3d6f4f87c8",
+      "password": "pbkdf2_sha256$600000$83dbe10713c677e3d1fa0723e5ad1f6f$0c2aac6842994c744abf17301a867705800101cd5992f0b235482476b9297096",
       "role": "client",
       "createdAt": "2026-12-01T10:10:00Z"
     },
@@ -39,7 +39,7 @@
       "birthDate": "2005-07-04",
       "email": "julianacastellarpretel@gmail.com",
       "phone": "3162345678",
-      "password": "4df27f9aa746145f9caedc1fb47cd0de85b8539d5494605e0bb4eee69f6b41fd",
+      "password": "pbkdf2_sha256$600000$b7a56b5ba54941268a7fa9c6c8d22b1a$f88921bb31089dfba05c04a7a5d2da11fcd7f103a09957fba3d65f71af1e584a",
       "role": "client",
       "createdAt": "2026-12-11T17:11:20.005Z",
       "id": 4
@@ -50,7 +50,7 @@
       "birthDate": "2005-03-02",
       "email": "3rwerwe@gmail.com",
       "phone": "234567890",
-      "password": "4df27f9aa746145f9caedc1fb47cd0de85b8539d5494605e0bb4eee69f6b41fd",
+      "password": "pbkdf2_sha256$600000$f87cf52b981e89ed309a1eb21664f813$282a4a4f9d51ed71587b660138233374fe1463ab0047913382972657fe497f93",
       "role": "client",
       "createdAt": "2026-12-12T01:48:39.919Z",
       "id": 5
