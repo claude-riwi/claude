@@ -1,7 +1,9 @@
-
 import { getAccountsByUser, getTransactions } from "./api.js";
 
-// Obtener el usuario que inició sesión
+// ==========================================
+// OBTENER EL USUARIO QUE INICIÓ SESIÓN
+// ==========================================
+
 const storedUser = JSON.parse(
   localStorage.getItem("user") ||
   sessionStorage.getItem("user") ||
@@ -16,10 +18,17 @@ if (!storedUser || !storedUser.id) {
 // Identificar al usuario actual
 const currentUserId = storedUser.id;
 
-// Variables para almacenar los datos
+// ============================================
+// VARIABLES GLOBALES
+// ============================================
+
 let userAccounts = [];
 let allTransactions = [];
 let selectedAccountId = null;
+
+// ============================================
+// FUNCIONES DE FORMATO
+// ============================================
 
 // Formatear valores como pesos colombianos
 const formatCurrency = (amount) =>
@@ -27,7 +36,7 @@ const formatCurrency = (amount) =>
     style: "currency",
     currency: "COP",
     maximumFractionDigits: 0,
-  }).format(amount);
+  }).format(Number(amount) || 0);
 
 // Formatear fechas
 const formatDate = (isoString) =>
@@ -37,9 +46,43 @@ const formatDate = (isoString) =>
     year: "numeric",
   });
 
+// Formatear fecha y hora del comprobante
+function formatDateTime(isoString) {
+  const date = new Date(isoString);
+
+  return {
+    date: date.toLocaleDateString("es-CO", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric",
+    }),
+
+    time: date.toLocaleTimeString("es-CO", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    }),
+  };
+}
+
 // Ocultar los números de cuenta
 const maskAccountNumber = (number) =>
   `****${String(number).slice(-4)}`;
+
+// Evitar que los datos insertados en HTML interpreten etiquetas
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (character) => {
+    const characters = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;",
+    };
+
+    return characters[character];
+  });
+}
 
 // Obtener el nombre del tipo de cuenta
 function getAccountType(type) {
@@ -48,7 +91,10 @@ function getAccountType(type) {
     : "Cuenta Corriente";
 }
 
-// Mostrar las cuentas del usuario
+// ============================================
+// MOSTRAR LAS CUENTAS DEL USUARIO
+// ============================================
+
 function renderAccounts(accounts) {
   const container = document.getElementById("accounts-container");
 
@@ -66,7 +112,9 @@ function renderAccounts(accounts) {
 
   container.innerHTML = accounts.map((acc) => {
     const isBlocked = acc.status === "blocked";
-    const isSelected = Number(acc.id) === Number(selectedAccountId);
+
+    const isSelected =
+      Number(acc.id) === Number(selectedAccountId);
 
     const badgeClass = isBlocked
       ? "bg-red-50 text-red-700 border-red-200"
@@ -124,12 +172,16 @@ function renderAccounts(accounts) {
   container.querySelectorAll("[data-account-id]").forEach((button) => {
     button.addEventListener("click", () => {
       const accountId = Number(button.dataset.accountId);
+
       selectAccount(accountId);
     });
   });
 }
 
-// Mostrar el detalle de la cuenta seleccionada
+// ============================================
+// MOSTRAR EL DETALLE DE LA CUENTA
+// ============================================
+
 function renderAccountDetail(account) {
   const detailSection = document.getElementById("account-detail");
 
@@ -155,9 +207,211 @@ function renderAccountDetail(account) {
   detailSection.classList.remove("hidden");
 }
 
-// Mostrar los movimientos de una cuenta específica
+// ============================================
+// MOSTRAR EL COMPROBANTE DE UN MOVIMIENTO
+// ============================================
+
+function showTransactionReceipt(tx, account) {
+  const dateTime = formatDateTime(tx.date);
+
+  const typeLabels = {
+    deposit: "Depósito",
+    withdrawal: "Retiro",
+    transfer_in: "Transferencia recibida",
+    transfer_out: "Transferencia enviada",
+  };
+
+  const isTransfer =
+    tx.type === "transfer_in" ||
+    tx.type === "transfer_out";
+
+  const isIncome =
+    tx.type === "deposit" ||
+    tx.type === "transfer_in";
+
+  // Identificar cuentas de origen y destino
+  let sourceAccount = "No aplica";
+  let destinationAccount = "No aplica";
+
+  if (tx.type === "transfer_out") {
+    sourceAccount = account.number;
+    destinationAccount = tx.targetAccount || "No registrado";
+  }
+
+  if (tx.type === "transfer_in") {
+    sourceAccount = tx.targetAccount || "No registrado";
+    destinationAccount = account.number;
+  }
+
+  if (tx.type === "deposit") {
+    destinationAccount = account.number;
+  }
+
+  if (tx.type === "withdrawal") {
+    sourceAccount = account.number;
+  }
+
+  // Obtener el número de comprobante
+  // Las operaciones nuevas tendrán receiptNumber.
+  // Las anteriores usarán su ID como referencia.
+  const receiptNumber =
+    tx.receiptNumber ||
+    `TRX-${String(tx.id).padStart(6, "0")}`;
+
+  // Obtener el estado del movimiento
+  const status = tx.status || "Registrada";
+
+  // Construir el comprobante
+  Swal.fire({
+    title: "Comprobante de movimiento",
+    width: 520,
+    confirmButtonText: "Cerrar",
+    confirmButtonColor: "#004481",
+
+    html: `
+      <div class="text-left space-y-4">
+
+        <!-- VALOR Y TIPO DE OPERACIÓN -->
+
+        <div class="text-center border-b border-gray-200 pb-4">
+
+          <p class="text-sm text-gray-500">
+            ${escapeHTML(typeLabels[tx.type] || tx.type)}
+          </p>
+
+          <p class="text-3xl font-bold ${isIncome ? "text-emerald-600" : "text-[#072146]"} mt-2">
+            ${isIncome ? "+" : "-"}${formatCurrency(tx.amount)}
+          </p>
+
+          <span class="inline-block mt-2 text-xs font-semibold rounded-full px-3 py-1 bg-emerald-50 text-emerald-700">
+            ${escapeHTML(status)}
+          </span>
+
+        </div>
+
+        <!-- INFORMACIÓN DEL COMPROBANTE -->
+
+        <div class="space-y-3 text-sm">
+
+          <div class="flex justify-between gap-4">
+            <span class="text-gray-500">
+              Número de comprobante
+            </span>
+
+            <strong class="text-[#072146] text-right break-all">
+              ${escapeHTML(receiptNumber)}
+            </strong>
+          </div>
+
+          <div class="flex justify-between gap-4">
+            <span class="text-gray-500">
+              Fecha
+            </span>
+
+            <strong class="text-right">
+              ${escapeHTML(dateTime.date)}
+            </strong>
+          </div>
+
+          <div class="flex justify-between gap-4">
+            <span class="text-gray-500">
+              Hora
+            </span>
+
+            <strong class="text-right">
+              ${escapeHTML(dateTime.time)}
+            </strong>
+          </div>
+
+          <div class="border-t border-gray-200 pt-3 space-y-3">
+
+            <div class="flex justify-between gap-4">
+              <span class="text-gray-500">
+                Cuenta de origen
+              </span>
+
+              <strong class="text-right font-mono">
+                ${escapeHTML(
+                  sourceAccount === "No aplica"
+                    ? "No aplica"
+                    : sourceAccount
+                )}
+              </strong>
+            </div>
+
+            <div class="flex justify-between gap-4">
+              <span class="text-gray-500">
+                Cuenta de destino
+              </span>
+
+              <strong class="text-right font-mono">
+                ${escapeHTML(
+                  destinationAccount === "No aplica"
+                    ? "No aplica"
+                    : destinationAccount
+                )}
+              </strong>
+            </div>
+
+          </div>
+
+          <div class="border-t border-gray-200 pt-3">
+
+            <div class="flex justify-between gap-4">
+              <span class="text-gray-500">
+                Descripción
+              </span>
+
+              <strong class="text-right max-w-[60%]">
+                ${escapeHTML(
+                  tx.description ||
+                  typeLabels[tx.type] ||
+                  "Movimiento"
+                )}
+              </strong>
+            </div>
+
+          </div>
+
+          ${
+            tx.balanceAfter !== undefined
+              ? `
+                <div class="bg-gray-50 rounded-lg p-3 flex justify-between gap-4">
+
+                  <span class="text-gray-600">
+                    Saldo después del movimiento
+                  </span>
+
+                  <strong class="text-[#072146] text-right">
+                    ${formatCurrency(tx.balanceAfter)}
+                  </strong>
+
+                </div>
+              `
+              : ""
+          }
+
+        </div>
+
+        <!-- PIE DEL COMPROBANTE -->
+
+        <p class="text-xs text-gray-400 text-center pt-2">
+          Banco Digital Claude · Comprobante informativo
+        </p>
+
+      </div>
+    `,
+  });
+}
+
+// ============================================
+// MOSTRAR LOS MOVIMIENTOS DE UNA CUENTA
+// ============================================
+
 function renderAccountTransactions(account) {
-  const container = document.getElementById("recent-transactions-container");
+  const container = document.getElementById(
+    "recent-transactions-container"
+  );
 
   // Filtrar solamente las transacciones de la cuenta seleccionada
   const accountTransactions = allTransactions
@@ -181,9 +435,11 @@ function renderAccountTransactions(account) {
     transfer_out: "Transferencia enviada",
   };
 
+  // Crear las tarjetas de movimientos
   container.innerHTML = accountTransactions.map((tx) => {
     const isIncome =
-      tx.type === "deposit" || tx.type === "transfer_in";
+      tx.type === "deposit" ||
+      tx.type === "transfer_in";
 
     const amountColor = isIncome
       ? "text-emerald-600"
@@ -192,30 +448,63 @@ function renderAccountTransactions(account) {
     const sign = isIncome ? "+" : "-";
 
     return `
-      <div class="p-4 flex flex-wrap items-center justify-between gap-3 hover:bg-gray-50 transition">
+      <button
+        type="button"
+        data-transaction-id="${escapeHTML(tx.id)}"
+        class="w-full text-left p-4 flex flex-wrap items-center justify-between gap-3 hover:bg-blue-50 transition cursor-pointer"
+        aria-label="Ver comprobante de ${escapeHTML(typeLabels[tx.type] || tx.type)}"
+      >
 
         <div class="space-y-0.5">
+
           <p class="text-sm font-semibold text-[#121212]">
-            ${tx.description}
+            ${escapeHTML(
+              tx.description ||
+              typeLabels[tx.type] ||
+              tx.type
+            )}
           </p>
 
           <p class="text-xs text-gray-500">
-            ${typeLabels[tx.type] || tx.type}
+            ${escapeHTML(typeLabels[tx.type] || tx.type)}
             · ${maskAccountNumber(account.number)}
             · ${formatDate(tx.date)}
           </p>
+
+          <p class="text-xs text-[#1464A5] font-medium">
+            Ver comprobante →
+          </p>
+
         </div>
 
         <p class="text-sm sm:text-base font-bold ${amountColor}">
           ${sign}${formatCurrency(tx.amount)}
         </p>
 
-      </div>
+      </button>
     `;
   }).join("");
+
+  // Detectar cuando el usuario hace clic en un movimiento
+  container.querySelectorAll("[data-transaction-id]").forEach((button) => {
+    button.addEventListener("click", () => {
+
+      const transaction = accountTransactions.find(
+        (tx) => String(tx.id) === button.dataset.transactionId
+      );
+
+      if (transaction) {
+        showTransactionReceipt(transaction, account);
+      }
+
+    });
+  });
 }
 
-// Seleccionar una cuenta y actualizar su información
+// ============================================
+// SELECCIONAR UNA CUENTA
+// ============================================
+
 function selectAccount(accountId) {
   const account = userAccounts.find(
     (acc) => Number(acc.id) === Number(accountId)
@@ -230,7 +519,10 @@ function selectAccount(accountId) {
   renderAccountTransactions(account);
 }
 
-// Cargar la información del dashboard
+// ============================================
+// CARGAR LA INFORMACIÓN DEL DASHBOARD
+// ============================================
+
 async function initDashboard() {
   try {
     const [accounts, transactions] = await Promise.all([
@@ -241,12 +533,14 @@ async function initDashboard() {
     userAccounts = accounts;
     allTransactions = transactions;
 
+    // Mostrar el nombre del usuario
     document.getElementById("welcome-heading").textContent =
       `Hola, ${storedUser.name}`;
 
     // Calcular el saldo total de todas las cuentas
     const totalBalance = accounts.reduce(
-      (total, account) => total + Number(account.balance),
+      (total, account) =>
+        total + Number(account.balance),
       0
     );
 
@@ -270,5 +564,9 @@ async function initDashboard() {
     });
   }
 }
+
+// ============================================
+// INICIAR DASHBOARD
+// ============================================
 
 initDashboard();
