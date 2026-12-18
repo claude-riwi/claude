@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi perfil | Banco Digital Claude</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="../src/styles/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body class="relative flex min-h-screen flex-col overflow-x-hidden bg-[#F4F4F4] font-sans text-[#072146] antialiased transition-colors duration-300 dark:bg-[#050D1A] dark:text-slate-100">
+
+    <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div class="bdc-orb absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#2DCCCD]/12 blur-3xl"></div>
+        <div class="bdc-orb-slow absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-[#1464A5]/15 blur-3xl"></div>
+    </div>
+
+    <header class="sticky top-0 z-30 border-b border-slate-200/70 bg-white/75 backdrop-blur-xl dark:border-white/5 dark:bg-[#050D1A]/75">
+        <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
+            <a href="dashboard.html" class="flex items-center gap-3">
+                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#072146] text-white ring-1 ring-[#2DCCCD]/30">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" class="h-6 w-6">
+                        <path d="M9.5 22.5H22a4.5 4.5 0 0 0 .8-8.93A6.5 6.5 0 0 0 10.3 12 4.5 4.5 0 0 0 9.5 22.5Z" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12.5 18.5h7" stroke="#2DCCCD" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span class="text-lg font-extrabold tracking-tight text-[#072146] dark:text-white">
+                    BDC<span class="text-[#2DCCCD]">.</span>
+                </span>
+            </a>
+
+            <div class="flex flex-wrap items-center gap-4">
+                <nav aria-label="Navegación principal" class="flex flex-wrap items-center gap-5 text-sm font-medium text-slate-500 dark:text-slate-400">
+                    <a href="dashboard.html" class="transition hover:text-[#1464A5] dark:hover:text-[#2DCCCD]">Inicio</a>
+                    <a href="accounts.html" class="transition hover:text-[#1464A5] dark:hover:text-[#2DCCCD]">Cuentas</a>
+                    <a href="operations.html" class="transition hover:text-[#1464A5] dark:hover:text-[#2DCCCD]">Operaciones</a>
+                    <a href="history.html" class="transition hover:text-[#1464A5] dark:hover:text-[#2DCCCD]">Historial</a>
+                    <a href="profile.html" aria-current="page" class="font-semibold text-[#072146] dark:text-white">Perfil</a>
+                    <button id="logout-button" type="button" class="text-xs font-semibold text-slate-500 transition hover:text-red-400 dark:text-slate-400">
+                        Salir
+                    </button>
+                </nav>
+
+                <button
+                    type="button"
+                    id="theme-toggle"
+                    aria-label="Cambiar modo de color"
+                    class="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#072146] transition hover:border-[#2DCCCD] dark:border-white/10 dark:bg-[#0B192C] dark:text-[#2DCCCD]"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden h-4 w-4 dark:block">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="block h-4 w-4 dark:hidden">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-4xl flex-1 space-y-8 px-6 py-8">
+        <section aria-labelledby="profile-heading" class="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-[#072146] p-7 text-white dark:border-white/10 animate__animated animate__fadeIn">
+            <div class="bdc-orb absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[#2DCCCD]/20 blur-3xl"></div>
+            <div class="relative">
+                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#2DCCCD]">Mi perfil</p>
+                <h1 id="profile-heading" class="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Cargando usuario...</h1>
+                <p id="profile-subtitle" class="mt-1 text-sm text-slate-300"></p>
+            </div>
+        </section>
+
+        <section aria-labelledby="personal-data-heading" class="space-y-4 animate__animated animate__fadeInUp">
+            <div class="flex items-center justify-between">
+                <h2 id="personal-data-heading" class="text-base font-bold text-[#072146] dark:text-white">Datos personales</h2>
+                <span id="profile-mode" class="text-xs text-slate-400">Modo lectura</span>
+            </div>
+
+            <form id="formPerfil" class="space-y-5 rounded-3xl border border-slate-200/80 bg-white/90 p-6 backdrop-blur-md dark:border-white/10 dark:bg-[#0B192C]/85">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                        <label for="nombre" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            Nombre completo
+                        </label>
+                        <input
+                            type="text"
+                            id="nombre"
+                            name="nombre"
+                            required
+                            disabled
+                            placeholder="Ingresa tu nombre completo"
+                            class="w-full rounded-xl border border-slate-200 bg-[#F4F4F4] px-4 py-3 text-sm text-[#072146] outline-none transition focus:border-[#1464A5] focus:ring-2 focus:ring-[#2DCCCD]/25 disabled:opacity-60 dark:border-white/10 dark:bg-[#050D1A] dark:text-white dark:focus:border-[#2DCCCD]"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="documento" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            Número de documento
+                        </label>
+                        <input
+                            type="text"
+                            id="documento"
+                            name="documento"
+                            readonly
+                            disabled
+                            aria-describedby="documento-ayuda"
+                            class="w-full rounded-xl border border-slate-200 bg-[#F4F4F4] px-4 py-3 text-sm text-slate-500 opacity-60 dark:border-white/10 dark:bg-[#050D1A] dark:text-slate-400"
+                        >
+                        <p id="documento-ayuda" class="mt-1 text-xs text-slate-400">Este dato no se puede modificar.</p>
+                    </div>
+
+                    <div>
+                        <label for="fechaNacimiento" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            Fecha de nacimiento
+                        </label>
+                        <input
+                            type="date"
+                            id="fechaNacimiento"
+                            name="fechaNacimiento"
+                            readonly
+                            disabled
+                            aria-describedby="fechaNacimiento-ayuda"
+                            class="w-full rounded-xl border border-slate-200 bg-[#F4F4F4] px-4 py-3 text-sm text-slate-500 opacity-60 dark:border-white/10 dark:bg-[#050D1A] dark:text-slate-400"
+                        >
+                        <p id="fechaNacimiento-ayuda" class="mt-1 text-xs text-slate-400">Este dato no se puede modificar.</p>
+                    </div>
+
+                    <div>
+                        <label for="correo" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            Correo electrónico
+                        </label>
+                        <input
+                            type="email"
+                            id="correo"
+                            name="correo"
+                            required
+                            disabled
+                            placeholder="ejemplo@correo.com"
+                            class="w-full rounded-xl border border-slate-200 bg-[#F4F4F4] px-4 py-3 text-sm text-[#072146] outline-none transition focus:border-[#1464A5] focus:ring-2 focus:ring-[#2DCCCD]/25 disabled:opacity-60 dark:border-white/10 dark:bg-[#050D1A] dark:text-white dark:focus:border-[#2DCCCD]"
+                        >
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label for="telefono" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            Teléfono
+                        </label>
+                        <input
+                            type="tel"
+                            id="telefono"
+                            name="telefono"
+                            required
+                            disabled
+                            placeholder="Ingresa tu teléfono"
+                            class="w-full rounded-xl border border-slate-200 bg-[#F4F4F4] px-4 py-3 text-sm text-[#072146] outline-none transition focus:border-[#1464A5] focus:ring-2 focus:ring-[#2DCCCD]/25 disabled:opacity-60 dark:border-white/10 dark:bg-[#050D1A] dark:text-white dark:focus:border-[#2DCCCD]"
+                        >
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-end gap-3 border-t border-slate-200/80 pt-5 dark:border-white/10">
+                    <button
+                        id="btnEditar"
+                        type="button"
+                        disabled
+                        class="rounded-xl bg-[#004481] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1464A5] disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                        Editar datos
+                    </button>
+                    <button
+                        id="btnCancelar"
+                        type="button"
+                        class="hidden rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-semibold text-[#072146] transition hover:border-[#2DCCCD] dark:border-white/10 dark:text-slate-200"
+                    >
+                        Cancelar
+                    </button>
+                    <button
+                        id="btnGuardar"
+                        type="submit"
+                        class="hidden rounded-xl bg-[#004481] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1464A5] disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                        Guardar cambios
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section aria-labelledby="password-heading" class="space-y-4 animate__animated animate__fadeInUp">
+            <h2 id="password-heading" class="text-base font-bold text-[#072146] dark:text-white">Cambiar contraseña</h2>
+
+            <form id="formContrasena" class="space-y-5 rounded-3xl border border-slate-200/80 bg-white/90 p-6 backdrop-blur-md dark:border-white/10 dark:bg-[#0B192C]/85">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div class="sm:col-span-2">
+                        <label for="contrasenaActual" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            Contraseña actual
+                        </label>
+                        <input
+                            type="password"
+                            id="contrasenaActual"
+                            name="contrasenaActual"
+                            required
+                            autocomplete="current-password"
+                            placeholder="Ingresa tu contraseña actual"
+                            class="w-full rounded-xl border border-slate-200 bg-[#F4F4F4] px-4 py-3 text-sm text-[#072146] outline-none transition focus:border-[#1464A5] focus:ring-2 focus:ring-[#2DCCCD]/25 dark:border-white/10 dark:bg-[#050D1A] dark:text-white dark:focus:border-[#2DCCCD]"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="contrasenaNueva" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            Nueva contraseña
+                        </label>
+                        <input
+                            type="password"
+                            id="contrasenaNueva"
+                            name="contrasenaNueva"
+                            required
+                            autocomplete="new-password"
+                            minlength="8"
+                            placeholder="Mínimo 8 caracteres"
+                            class="w-full rounded-xl border border-slate-200 bg-[#F4F4F4] px-4 py-3 text-sm text-[#072146] outline-none transition focus:border-[#1464A5] focus:ring-2 focus:ring-[#2DCCCD]/25 dark:border-white/10 dark:bg-[#050D1A] dark:text-white dark:focus:border-[#2DCCCD]"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="confirmarContrasena" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            Confirmar nueva contraseña
+                        </label>
+                        <input
+                            type="password"
+                            id="confirmarContrasena"
+                            name="confirmarContrasena"
+                            required
+                            autocomplete="new-password"
+                            minlength="8"
+                            placeholder="Repite la nueva contraseña"
+                            class="w-full rounded-xl border border-slate-200 bg-[#F4F4F4] px-4 py-3 text-sm text-[#072146] outline-none transition focus:border-[#1464A5] focus:ring-2 focus:ring-[#2DCCCD]/25 dark:border-white/10 dark:bg-[#050D1A] dark:text-white dark:focus:border-[#2DCCCD]"
+                        >
+                    </div>
+                </div>
+
+                <div class="flex justify-end border-t border-slate-200/80 pt-5 dark:border-white/10">
+                    <button
+                        id="btnCambiarContrasena"
+                        type="submit"
+                        class="rounded-xl bg-[#004481] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1464A5] disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                        Cambiar contraseña
+                    </button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script type="module" src="../src/shared/theme.js"></script>
+    <script type="module" src="../src/shared/session.js"></script>
+    <script type="module" src="../src/modules/profile/profile.js"></script>
+    <script type="module" src="../src/modules/profile/cambio-contrasena.js"></script>
+</body>
+</html>
