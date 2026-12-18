@@ -201,10 +201,76 @@
                 </div>
             </form>
         </section>
+
+        <section aria-labelledby="password-heading" class="space-y-4 animate__animated animate__fadeInUp">
+            <h2 id="password-heading" class="text-base font-bold text-[#072146] dark:text-white">Cambiar contraseña</h2>
+
+            <form id="formContrasena" class="space-y-5 rounded-3xl border border-slate-200/80 bg-white/90 p-6 backdrop-blur-md dark:border-white/10 dark:bg-[#0B192C]/85">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div class="sm:col-span-2">
+                        <label for="contrasenaActual" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            Contraseña actual
+                        </label>
+                        <input
+                            type="password"
+                            id="contrasenaActual"
+                            name="contrasenaActual"
+                            required
+                            autocomplete="current-password"
+                            placeholder="Ingresa tu contraseña actual"
+                            class="w-full rounded-xl border border-slate-200 bg-[#F4F4F4] px-4 py-3 text-sm text-[#072146] outline-none transition focus:border-[#1464A5] focus:ring-2 focus:ring-[#2DCCCD]/25 dark:border-white/10 dark:bg-[#050D1A] dark:text-white dark:focus:border-[#2DCCCD]"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="contrasenaNueva" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            Nueva contraseña
+                        </label>
+                        <input
+                            type="password"
+                            id="contrasenaNueva"
+                            name="contrasenaNueva"
+                            required
+                            autocomplete="new-password"
+                            minlength="8"
+                            placeholder="Mínimo 8 caracteres"
+                            class="w-full rounded-xl border border-slate-200 bg-[#F4F4F4] px-4 py-3 text-sm text-[#072146] outline-none transition focus:border-[#1464A5] focus:ring-2 focus:ring-[#2DCCCD]/25 dark:border-white/10 dark:bg-[#050D1A] dark:text-white dark:focus:border-[#2DCCCD]"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="confirmarContrasena" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            Confirmar nueva contraseña
+                        </label>
+                        <input
+                            type="password"
+                            id="confirmarContrasena"
+                            name="confirmarContrasena"
+                            required
+                            autocomplete="new-password"
+                            minlength="8"
+                            placeholder="Repite la nueva contraseña"
+                            class="w-full rounded-xl border border-slate-200 bg-[#F4F4F4] px-4 py-3 text-sm text-[#072146] outline-none transition focus:border-[#1464A5] focus:ring-2 focus:ring-[#2DCCCD]/25 dark:border-white/10 dark:bg-[#050D1A] dark:text-white dark:focus:border-[#2DCCCD]"
+                        >
+                    </div>
+                </div>
+
+                <div class="flex justify-end border-t border-slate-200/80 pt-5 dark:border-white/10">
+                    <button
+                        id="btnCambiarContrasena"
+                        type="submit"
+                        class="rounded-xl bg-[#004481] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1464A5] disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                        Cambiar contraseña
+                    </button>
+                </div>
+            </form>
+        </section>
     </main>
 
     <script type="module" src="../js/theme.js"></script>
     <script type="module" src="../js/session.js"></script>
     <script type="module" src="../js/profile.js"></script>
+    <script type="module" src="../js/cambio-contrasena.js"></script>
 </body>
 </html>
