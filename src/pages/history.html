@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="es" class="dark">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -50,12 +50,7 @@
                     </button>
                 </nav>
 
-                <button
-                    type="button"
-                    id="theme-toggle"
-                    aria-label="Cambiar modo de color"
-                    class="rounded-xl border border-slate-200 p-2 dark:border-white/10 dark:text-[#2DCCCD]"
-                >
+                <button type="button" id="theme-toggle" aria-label="Cambiar modo de color" class="rounded-xl border border-slate-200 p-2 dark:border-white/10 dark:text-[#2DCCCD]">
                     ☼
                 </button>
             </div>
@@ -111,17 +106,52 @@
 
         <!-- DESCARGAR CSV -->
         <section class="flex justify-end">
-            <button
-                id="download-csv"
-                type="button"
-                class="rounded-xl bg-[#004481] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#1464A5]"
-            >
+            <button id="download-csv" type="button" class="rounded-xl bg-[#004481] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#1464A5]">
                 Descargar extracto (CSV)
             </button>
         </section>
 
-        <!-- FILTROS PARA BDC-24 -->
-        <section id="history-filters-section"></section>
+
+        <section id="history-filters-section" class="rounded-xl border border-gray-200 dark:border-gray-700 p-5 mb-6">
+            <h2 class="text-lg font-semibold mb-4">Filtrar movimientos</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+
+                <div>
+                    <label for="filter-account" class="block mb-2">Cuenta</label>
+                    <select id="filter-account" class="w-full rounded-lg p-2 text-gray-900">
+                <option value="all">Todas</option>
+            </select>
+                </div>
+
+                <div>
+                    <label for="filter-type" class="block mb-2">Tipo de movimiento</label>
+                    <select id="filter-type" class="w-full rounded-lg p-2 text-gray-900">
+                <option value="all">Todos</option>
+                <option value="deposit">Depósito</option>
+                <option value="withdrawal">Retiro</option>
+                <option value="transfer_in">Transferencia recibida</option>
+                <option value="transfer_out">Transferencia enviada</option>
+            </select>
+                </div>
+
+                <div>
+                    <label for="filter-date-from" class="block mb-2">Fecha desde</label>
+                    <input type="date" id="filter-date-from" class="w-full rounded-lg p-2 text-gray-900">
+                </div>
+
+                <div>
+                    <label for="filter-date-to" class="block mb-2">Fecha hasta</label>
+                    <input type="date" id="filter-date-to" class="w-full rounded-lg p-2 text-gray-900">
+                </div>
+
+            </div>
+
+            <button id="clear-filters" type="button" class="mt-4 rounded-lg px-4 py-2 text-white" style="background-color: #004481;">
+        Limpiar filtros
+    </button>
+        </section>
+
 
         <!-- LISTADO DE MOVIMIENTOS -->
         <section class="space-y-4">
@@ -150,4 +180,5 @@
     <script type="module" src="../js/history.js"></script>
 
 </body>
+
 </html>
