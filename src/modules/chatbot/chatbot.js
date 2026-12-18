@@ -1,3 +1,5 @@
+// FLUJO CHATBOT: [1] Abre/cierra panel -> [2] Normaliza pregunta -> [3] Busca coincidencia en bankKnowledge -> [4] Renderiza respuesta en #chatbot-messages.
+
 // ============================================
 // BANCO DIGITAL CLAUDE - ASISTENTE VIRTUAL
 // ============================================

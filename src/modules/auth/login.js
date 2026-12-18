@@ -1,5 +1,7 @@
-import { getUserByEmail } from "./api.js";
-import { verifyPassword } from "./crypto.js";
+// FLUJO LOGIN (CORREO): [1] GET /users?email -> [2] verifyPassword (PBKDF2) -> [3] Guarda sesion sin password en sessionStorage -> [4] Redirige a ./dashboard.html.
+
+import { getUserByEmail } from "../../services/api.js";
+import { verifyPassword } from "../../shared/crypto.js";
 
 const formulario = document.getElementById("formularioLogin");
 const botonLogin = document.getElementById("botonLogin");

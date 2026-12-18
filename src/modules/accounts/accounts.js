@@ -1,8 +1,10 @@
+// FLUJO CUENTAS: [1] GET /accounts?userId y renderiza tarjetas -> [2] Apertura genera numero unico (GET /accounts?number) -> [3] POST /accounts -> [4] Recarga listado.
+
 import {
     getAccountsByUser,
     getAccountByNumber,
     createAccount
-} from "./api.js";
+} from "../../services/api.js";
 
 // ELEMENTOS PARA LA APERTURA DE CUENTAS
 const form = document.getElementById("open-account-form");

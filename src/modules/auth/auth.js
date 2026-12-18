@@ -1,5 +1,7 @@
-import { getUserByDocument } from "./api.js";
-import { verifyPassword } from "./crypto.js";
+// FLUJO LOGIN (DOCUMENTO): [1] GET /users?document -> [2] verifyPassword (PBKDF2) -> [3] Guarda sesion sin password en localStorage -> [4] Redirige a ./pages/dashboard.html.
+
+import { getUserByDocument } from "../../services/api.js";
+import { verifyPassword } from "../../shared/crypto.js";
 
 const loginForm = document.getElementById("login-form");
 
@@ -46,7 +48,7 @@ if (loginForm) {
 
             localStorage.setItem("user", JSON.stringify(loggedUser));
 
-            window.location.href = "./src/pages/dashboard.html";
+            window.location.href = "./pages/dashboard.html";
 
         } catch (error) {
             console.error("Error al iniciar sesión:", error);

@@ -1,3 +1,5 @@
+// FLUJO SEGURIDAD: [1] hashPassword -> salt 16B + PBKDF2-HMAC-SHA256 (600k iter) | [2] verifyPassword -> re-deriva y compara en tiempo constante.
+
 const PBKDF2_ITERATIONS = 600000;
 const SALT_BYTES = 16;
 const KEY_BITS = 256;

@@ -1,3 +1,5 @@
+// FLUJO SESION: [1] Lee user en storage -> [2] Si no existe redirige a ../index.html -> [3] Logout pide SweetAlert2, limpia storage y redirige.
+
 function getCurrentUser() {
     const storedUser =
         localStorage.getItem("user") || sessionStorage.getItem("user");
@@ -16,7 +18,7 @@ function getCurrentUser() {
 }
 
 if (!getCurrentUser()) {
-    window.location.replace("../../index.html");
+    window.location.replace("../index.html");
 }
 
 const logoutButton = document.getElementById("logout-button");
@@ -40,6 +42,6 @@ if (logoutButton) {
 
         localStorage.removeItem("user");
         sessionStorage.removeItem("user");
-        window.location.replace("../../index.html");
+        window.location.replace("../index.html");
     });
 }

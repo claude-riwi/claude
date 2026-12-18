@@ -1,5 +1,7 @@
-import { getUserById, updateUser } from "./api.js";
-import { hashPassword, verifyPassword } from "./crypto.js";
+// FLUJO CAMBIO CONTRASENA: [1] Valida coincidencia -> [2] GET /users/:id + verifyPassword -> [3] hashPassword (PBKDF2) -> [4] PATCH /users/:id.
+
+import { getUserById, updateUser } from "../../services/api.js";
+import { hashPassword, verifyPassword } from "../../shared/crypto.js";
 
 // Obtener el usuario que inició sesión
 const usuarioSesion = JSON.parse(

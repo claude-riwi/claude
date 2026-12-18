@@ -1,4 +1,6 @@
-import { getAccountsByUser, getTransactions } from "./api.js";
+// FLUJO HISTORIAL: [1] GET /accounts?userId + GET /transactions -> [2] Filtra por cuenta/tipo/fechas -> [3] Actualiza KPIs y paginacion (10/pag) -> [4] Exporta CSV.
+
+import { getAccountsByUser, getTransactions } from "../../services/api.js";
 
 const storedUser =
     localStorage.getItem("user") || sessionStorage.getItem("user");
@@ -234,7 +236,7 @@ function downloadCSV() {
 async function loadHistory() {
     try {
         if (!user || !user.id) {
-            window.location.replace("../../index.html");
+            window.location.replace("../index.html");
             return;
         }
 

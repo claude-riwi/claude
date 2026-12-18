@@ -1,4 +1,6 @@
-import { getUserById, updateUser } from "./api.js";
+// FLUJO PERFIL: [1] GET /users/:id y muestra datos -> [2] Habilita edicion -> [3] Valida campos y correo unico -> [4] PATCH /users/:id -> [5] Actualiza storage.
+
+import { getUserById, updateUser } from "../../services/api.js";
 import {
     normalizarCorreo,
     camposCompletos,

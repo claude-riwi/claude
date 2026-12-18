@@ -1,9 +1,11 @@
+// FLUJO REGISTRO: [1] Valida edad >= 18 -> [2] Verifica duplicados (GET /users) -> [3] Hashea clave (PBKDF2) -> [4] POST /users -> [5] Redirige a ../index.html.
+
 import {
     getUserByEmail,
     getUserByDocument,
     createUser
-} from "./api.js";
-import { hashPassword } from "./crypto.js";
+} from "../../services/api.js";
+import { hashPassword } from "../../shared/crypto.js";
 
 const formulario = document.getElementById("formRegistro");
 const fechaNacimiento = document.getElementById("fechaNacimiento");
@@ -101,7 +103,7 @@ formulario.addEventListener("submit", async function(event) {
             text: "Tu cuenta ha sido creada correctamente."
         });
 
-        window.location.href = "../../index.html";
+        window.location.href = "../index.html";
 
     } catch (error) {
         Swal.fire({

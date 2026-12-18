@@ -1,4 +1,6 @@
-import { getUserByEmail } from "./api.js";
+// FLUJO VALIDACIONES PERFIL: Normaliza correo, valida campos completos y consulta GET /users?email para evitar duplicados.
+
+import { getUserByEmail } from "../../services/api.js";
 
 // Reglas de validación del perfil, iguales a las del registro (BDC-15)
 

@@ -1,3 +1,5 @@
+// FLUJO API: Encapsula fetch (GET/POST/PATCH) hacia /users, /accounts y /transactions en json-server.
+
 import { API_URL } from "./config.js";
 
 async function request(endpoint, options = {}) {
