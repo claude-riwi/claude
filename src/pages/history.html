@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial | Banco Digital Claude</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <link rel="stylesheet" href="../css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body class="relative flex min-h-screen flex-col overflow-x-hidden bg-[#F4F4F4] font-sans text-[#072146] antialiased transition-colors duration-300 dark:bg-[#050D1A] dark:text-slate-100">
+
+    <header class="sticky top-0 z-30 border-b border-slate-200/70 bg-white/75 backdrop-blur-xl dark:border-white/5 dark:bg-[#050D1A]/75">
+        <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
+
+            <a href="dashboard.html" class="text-lg font-extrabold tracking-tight text-[#072146] dark:text-white">
+                BDC<span class="text-[#2DCCCD]">.</span>
+            </a>
+
+            <div class="flex flex-wrap items-center gap-4">
+                <nav class="flex flex-wrap items-center gap-5 text-sm font-medium text-slate-500 dark:text-slate-400">
+                    <a href="dashboard.html">Inicio</a>
+                    <a href="accounts.html">Cuentas</a>
+                    <a href="operations.html">Operaciones</a>
+                    <a href="history.html" class="font-semibold text-[#072146] dark:text-white">Historial</a>
+                    <a href="profile.html">Perfil</a>
+
+                    <button id="logout-button" type="button" class="text-xs">
+                        Salir
+                    </button>
+                </nav>
+
+                <button
+                    type="button"
+                    id="theme-toggle"
+                    aria-label="Cambiar modo de color"
+                    class="rounded-xl border border-slate-200 p-2 dark:border-white/10 dark:text-[#2DCCCD]"
+                >
+                    ☼
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-6xl flex-1 space-y-8 px-6 py-8">
+
+        <section>
+            <h1 class="text-3xl font-extrabold tracking-tight text-[#072146] dark:text-white">
+                Historial de movimientos
+            </h1>
+
+            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                Consulta los ingresos y egresos de todas tus cuentas.
+            </p>
+        </section>
+
+        <!-- RESUMEN DE MOVIMIENTOS -->
+        <section class="grid grid-cols-1 gap-5 md:grid-cols-3">
+
+            <article class="rounded-3xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-[#0B192C]">
+                <p class="text-sm text-slate-500 dark:text-slate-400">
+                    Total ingresos
+                </p>
+
+                <p id="total-income" class="mt-3 text-2xl font-extrabold text-green-500">
+                    $0
+                </p>
+            </article>
+
+            <article class="rounded-3xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-[#0B192C]">
+                <p class="text-sm text-slate-500 dark:text-slate-400">
+                    Total egresos
+                </p>
+
+                <p id="total-expenses" class="mt-3 text-2xl font-extrabold text-red-500">
+                    $0
+                </p>
+            </article>
+
+            <article class="rounded-3xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-[#0B192C]">
+                <p class="text-sm text-slate-500 dark:text-slate-400">
+                    Balance neto
+                </p>
+
+                <p id="net-balance" class="mt-3 text-2xl font-extrabold text-[#1464A5] dark:text-[#2DCCCD]">
+                    $0
+                </p>
+            </article>
+
+        </section>
+
+        <!-- DESCARGAR CSV -->
+        <section class="flex justify-end">
+            <button
+                id="download-csv"
+                type="button"
+                class="rounded-xl bg-[#004481] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#1464A5]"
+            >
+                Descargar extracto (CSV)
+            </button>
+        </section>
+
+        <!-- FILTROS PARA BDC-24 -->
+        <section id="history-filters-section"></section>
+
+        <!-- LISTADO DE MOVIMIENTOS -->
+        <section class="space-y-4">
+
+            <h2 class="text-base font-bold text-[#072146] dark:text-white">
+                Todos los movimientos
+            </h2>
+
+            <div id="history-container" class="overflow-hidden rounded-3xl border border-slate-200 bg-white dark:border-white/10 dark:bg-[#0B192C]">
+
+                <p class="p-6 text-sm text-slate-500 dark:text-slate-400">
+                    Cargando movimientos...
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- PAGINACIÓN PARA BDC-24 -->
+        <section id="history-pagination"></section>
+
+    </main>
+
+    <script type="module" src="../js/theme.js"></script>
+    <script type="module" src="../js/session.js"></script>
+    <script type="module" src="../js/history.js"></script>
+
+</body>
+</html>
