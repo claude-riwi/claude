@@ -1,4 +1,4 @@
-import { getAccountsByUser, getTransactions } from "./api.js";
+import { getAccountsByUser, getTransactions, updateAccount } from "./api.js";
 
 // ==========================================
 // OBTENER EL USUARIO QUE INICIÓ SESIÓN
@@ -25,6 +25,8 @@ const currentUserId = storedUser.id;
 let userAccounts = [];
 let allTransactions = [];
 let selectedAccountId = null;
+
+const toggleButton = document.getElementById("toggle-account-status");
 
 // ============================================
 // FUNCIONES DE FORMATO
@@ -203,6 +205,9 @@ function renderAccountDetail(account) {
   statusElement.className = isBlocked
     ? "text-xs font-semibold rounded-full px-3 py-1 bg-red-50 text-red-700 border border-red-200"
     : "text-xs font-semibold rounded-full px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200";
+
+  toggleButton.textContent = isBlocked ? "Desbloquear cuenta" : "Bloquear cuenta";
+  toggleButton.disabled = false;
 
   detailSection.classList.remove("hidden");
 }
@@ -518,6 +523,59 @@ function selectAccount(accountId) {
   renderAccountDetail(account);
   renderAccountTransactions(account);
 }
+
+// ============================================
+// BLOQUEAR O DESBLOQUEAR LA CUENTA SELECCIONADA
+// ============================================
+
+toggleButton.addEventListener("click", async () => {
+  const account = userAccounts.find(
+    (acc) => Number(acc.id) === Number(selectedAccountId)
+  );
+
+  if (!account) return;
+
+  const isBlocked = account.status === "blocked";
+  const action = isBlocked ? "desbloquear" : "bloquear";
+
+  const confirmation = await Swal.fire({
+    icon: "warning",
+    title: `¿Quieres ${action} esta cuenta?`,
+    text: `Cuenta terminada en ${String(account.number).slice(-4)}.`,
+    showCancelButton: true,
+    confirmButtonText: `Sí, ${action}`,
+    cancelButtonText: "Cancelar",
+    confirmButtonColor: isBlocked ? "#16865c" : "#a4261d",
+    reverseButtons: true,
+  });
+
+  if (!confirmation.isConfirmed) return;
+
+  toggleButton.disabled = true;
+
+  try {
+    const newStatus = isBlocked ? "active" : "blocked";
+
+    await updateAccount(account.id, { status: newStatus });
+    account.status = newStatus;
+
+    Swal.fire({
+      icon: "success",
+      title: isBlocked ? "Cuenta desbloqueada" : "Cuenta bloqueada",
+    });
+  } catch (error) {
+    console.error("No se pudo cambiar el estado de la cuenta:", error);
+
+    Swal.fire({
+      icon: "error",
+      title: "No se pudo actualizar la cuenta",
+      text: "Verifica tu conexión e inténtalo de nuevo.",
+    });
+  }
+
+  // Mostrar la cuenta con su estado actualizado
+  selectAccount(account.id);
+});
 
 // ============================================
 // CARGAR LA INFORMACIÓN DEL DASHBOARD
