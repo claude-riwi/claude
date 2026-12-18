@@ -1,70 +1,134 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iniciar sesión | Banco Digital</title>
+    <title>Iniciar sesión | Banco Digital Claude</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="../css/styles.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 
-<body class="min-h-screen bg-[#F4F4F4] font-sans text-[#121212]">
-    <header class="bg-[#004481] text-white">
-        <div class="mx-auto max-w-6xl px-4 py-5">
-            <a href="../../index.html" class="text-2xl font-bold">
-                BBVA
+<body class="relative min-h-screen overflow-x-hidden bg-[#F4F4F4] font-sans text-[#072146] antialiased transition-colors duration-300 dark:bg-[#050D1A] dark:text-slate-100">
+
+    <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div class="bdc-orb absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#2DCCCD]/15 blur-3xl dark:bg-[#2DCCCD]/12"></div>
+        <div class="bdc-orb-slow absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-[#1464A5]/15 blur-3xl dark:bg-[#1464A5]/20"></div>
+    </div>
+
+    <header class="sticky top-0 z-30 border-b border-slate-200/70 bg-white/75 backdrop-blur-xl dark:border-white/5 dark:bg-[#050D1A]/75">
+        <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+            <a href="../../index.html" class="flex items-center gap-3">
+                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#072146] text-white ring-1 ring-[#2DCCCD]/30">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" class="h-6 w-6">
+                        <path d="M9.5 22.5H22a4.5 4.5 0 0 0 .8-8.93A6.5 6.5 0 0 0 10.3 12 4.5 4.5 0 0 0 9.5 22.5Z" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12.5 18.5h7" stroke="#2DCCCD" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span class="text-lg font-extrabold tracking-tight text-[#072146] dark:text-white">
+                    BDC<span class="text-[#2DCCCD]">.</span>
+                </span>
             </a>
+
+            <button
+                type="button"
+                id="theme-toggle"
+                aria-label="Cambiar modo de color"
+                class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#072146] transition hover:border-[#2DCCCD] dark:border-white/10 dark:bg-[#0B192C] dark:text-[#2DCCCD]"
+            >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden h-4 w-4 dark:block">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="block h-4 w-4 dark:hidden">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+                </svg>
+            </button>
         </div>
     </header>
 
-    <main class="mx-auto flex w-full max-w-6xl justify-center px-4 py-10 sm:py-12">
-        <section class="w-full max-w-lg rounded-xl border border-gray-200 bg-white p-6 shadow-md animate__animated animate__fadeIn sm:p-8">
-            <div class="mb-6 text-center">
-                <h1 class="text-2xl font-bold text-[#004481]">Inicia sesión</h1>
-                <p class="mt-2 text-gray-600">
-                    Ingresa con el correo y la contraseña de tu cuenta.
+    <main class="mx-auto flex min-h-[calc(100vh-80px)] w-full max-w-6xl items-center justify-center px-4 py-12">
+        <section class="w-full max-w-md rounded-3xl border border-slate-200/80 bg-white/90 p-7 shadow-xl shadow-slate-900/5 backdrop-blur-xl sm:p-9 dark:border-white/10 dark:bg-[#0B192C]/85 dark:shadow-black/40 animate__animated animate__fadeIn">
+            <div class="mb-7">
+                <h1 class="text-2xl font-bold tracking-tight text-[#072146] dark:text-white">
+                    Iniciar sesión
+                </h1>
+                <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                    Ingresa con tu correo y contraseña.
                 </p>
             </div>
 
-            <form id="formularioLogin">
-                <div class="mb-4">
-                    <label for="correo" class="mb-1 block font-semibold">
+            <form id="formularioLogin" class="space-y-4">
+                <div>
+                    <label for="correo" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                         Correo electrónico
                     </label>
                     <input
                         type="email"
                         id="correo"
                         name="correo"
-                        class="w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="ejemplo@correo.com"
                         autocomplete="username"
                         required
+                        class="w-full rounded-xl border border-slate-200 bg-[#F4F4F4] px-4 py-3 text-sm text-[#072146] outline-none transition placeholder:text-slate-400 focus:border-[#1464A5] focus:ring-2 focus:ring-[#2DCCCD]/25 dark:border-white/10 dark:bg-[#050D1A] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#2DCCCD]"
                     >
                 </div>
 
-                <div class="mb-6">
-                    <label for="contrasena" class="mb-1 block font-semibold">
+                <div>
+                    <label for="contrasena" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                         Contraseña
                     </label>
                     <input
                         type="password"
                         id="contrasena"
                         name="contrasena"
-                        class="w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="Ingresa tu contraseña"
                         autocomplete="current-password"
                         required
+                        class="w-full rounded-xl border border-slate-200 bg-[#F4F4F4] px-4 py-3 text-sm text-[#072146] outline-none transition placeholder:text-slate-400 focus:border-[#1464A5] focus:ring-2 focus:ring-[#2DCCCD]/25 dark:border-white/10 dark:bg-[#050D1A] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#2DCCCD]"
                     >
                 </div>
 
-                <button type="submit" id="botonLogin" class="w-full rounded-lg bg-[#004481] px-4 py-3 font-semibold text-white transition hover:bg-[#072146] disabled:cursor-not-allowed disabled:opacity-50">
-                    Iniciar sesión
-                </button>
+                <div class="pt-2">
+                    <button
+                        type="submit"
+                        id="botonLogin"
+                        class="w-full rounded-xl bg-[#004481] px-4 py-3.5 text-sm font-semibold text-white transition hover:bg-[#1464A5] disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                        Iniciar sesión
+                    </button>
+                </div>
             </form>
+
+            <p class="mt-6 text-center text-xs text-slate-500 dark:text-slate-400">
+                ¿Prefieres ingresar con documento?
+                <a href="../../index.html" class="font-semibold text-[#1464A5] hover:underline dark:text-[#2DCCCD]">
+                    Ir al inicio
+                </a>
+            </p>
         </section>
     </main>
 
+    <script type="module" src="../js/theme.js"></script>
     <script type="module" src="../js/login.js"></script>
 </body>
 </html>
