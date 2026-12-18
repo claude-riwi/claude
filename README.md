@@ -66,7 +66,7 @@ Se inicia sesión con el número de documento y la contraseña.
 
 ### Colores
 
-Los colores están definidos como variables en `src/css/styles.css`.
+Los colores están definidos como variables en `src/styles/styles.css`.
 
 | Color | Código | Uso |
 |---|---|---|
@@ -103,7 +103,7 @@ Los mensajes tratan al usuario de "tú" y son cortos y directos. Siempre dicen q
 ## Decisiones técnicas
 
 - **json-server como backend simulado.** Permite tener una API REST con un archivo `db.json` sin programar un servidor. Limitación: no tiene seguridad, así que cualquiera puede consultar o modificar los datos con una petición directa.
-- **Contraseñas con PBKDF2.** Las contraseñas se guardan cifradas con PBKDF2-SHA256 y una sal distinta para cada usuario, usando la Web Crypto API del navegador (`src/js/crypto.js`). Limitación: el cifrado y la verificación se hacen en el navegador, y los hashes se pueden descargar desde `/users`. En un sistema real esto se hace en el servidor.
+- **Contraseñas con PBKDF2.** Las contraseñas se guardan cifradas con PBKDF2-SHA256 y una sal distinta para cada usuario, usando la Web Crypto API del navegador (`src/shared/crypto.js`). Limitación: el cifrado y la verificación se hacen en el navegador, y los hashes se pueden descargar desde `/users`. En un sistema real esto se hace en el servidor.
 - **JavaScript con ES Modules.** Cada página carga solo los archivos que necesita, y las funciones se comparten con `import` y `export`. Limitación: la aplicación necesita un servidor (Live Server) para abrirse.
 - **Tailwind por CDN.** No hace falta instalar ni compilar nada para usar los estilos. Limitación: necesita internet, y Tailwind no recomienda usar el CDN en producción.
 - **SweetAlert2 para los mensajes.** Muestra alertas y confirmaciones más claras que `alert()` y `confirm()` del navegador.
@@ -111,19 +111,19 @@ Los mensajes tratan al usuario de "tú" y son cortos y directos. Siempre dicen q
 
 ## Cambiar de backend
 
-Todas las peticiones de la aplicación pasan por `src/js/api.js`, y la dirección del servidor está en un solo lugar: `src/js/config.js`.
+Todas las peticiones de la aplicación pasan por `src/services/api.js`, y la dirección del servidor está en un solo lugar: `src/services/config.js`.
 
 Para usar otro backend, basta con cambiar `API_URL`:
 
 ```js
-// src/js/config.js
+// src/services/config.js
 export const API_URL = "http://localhost:3000";
 ```
 
 Por ejemplo, para un servidor en otra dirección:
 
 ```js
-// src/js/config.js
+// src/services/config.js
 export const API_URL = "https://mi-servidor.com/api";
 ```
 

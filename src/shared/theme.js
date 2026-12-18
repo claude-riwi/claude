@@ -1,3 +1,5 @@
+// FLUJO TEMA: [1] Lee bdc-theme en localStorage (dark por defecto) -> [2] Alterna clase .dark en <html> al pulsar #theme-toggle.
+
 const THEME_KEY = "bdc-theme";
 
 export function applyTheme(theme) {

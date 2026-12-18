@@ -24,7 +24,7 @@
     </script>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
-    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../src/styles/styles.css">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 
@@ -37,7 +37,7 @@
 
     <header class="sticky top-0 z-30 border-b border-slate-200/70 bg-white/75 backdrop-blur-xl dark:border-white/5 dark:bg-[#050D1A]/75">
         <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-            <a href="../../index.html" class="flex items-center gap-3">
+            <a href="../index.html" class="flex items-center gap-3">
                 <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#072146] text-white ring-1 ring-[#2DCCCD]/30">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" class="h-6 w-6">
                         <path d="M9.5 22.5H22a4.5 4.5 0 0 0 .8-8.93A6.5 6.5 0 0 0 10.3 12 4.5 4.5 0 0 0 9.5 22.5Z" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -136,15 +136,15 @@
 
             <p class="mt-6 text-center text-xs text-slate-500 dark:text-slate-400">
                 ¿Ya tienes una cuenta?
-                <a href="../../index.html" class="font-semibold text-[#1464A5] hover:underline dark:text-[#2DCCCD]">
+                <a href="../index.html" class="font-semibold text-[#1464A5] hover:underline dark:text-[#2DCCCD]">
                     Inicia sesión
                 </a>
             </p>
         </section>
     </main>
 
-    <script type="module" src="../js/theme.js"></script>
-    <script type="module" src="../js/register.js"></script>
-    <script type="module" src="../js/auth.js"></script>
+    <script type="module" src="../src/shared/theme.js"></script>
+    <script type="module" src="../src/modules/auth/register.js"></script>
+    <script type="module" src="../src/modules/auth/auth.js"></script>
 </body>
 </html>

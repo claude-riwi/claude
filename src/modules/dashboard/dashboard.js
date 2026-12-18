@@ -1,4 +1,6 @@
-import { getAccountsByUser, getTransactions, updateAccount } from "./api.js";
+// FLUJO DASHBOARD: [1] GET /accounts?userId -> [2] Calcula saldo consolidado -> [3] Seleccion de cuenta carga detalle y ultimos movimientos (GET /transactions) -> [4] Bloqueo/desbloqueo (PATCH /accounts/:id).
+
+import { getAccountsByUser, getTransactions, updateAccount } from "../../services/api.js";
 
 // ==========================================
 // OBTENER EL USUARIO QUE INICIÓ SESIÓN
@@ -12,7 +14,7 @@ const storedUser = JSON.parse(
 
 // Si no hay usuario, regresar al login
 if (!storedUser || !storedUser.id) {
-  window.location.replace("../../index.html");
+  window.location.replace("../index.html");
 }
 
 // Identificar al usuario actual

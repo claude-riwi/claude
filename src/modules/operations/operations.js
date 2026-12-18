@@ -1,9 +1,11 @@
+// FLUJO OPERACIONES: [1] Carga cuentas (GET /accounts?userId) -> [2] Cambia vista segun tipo -> [3] Valida cuenta activa/saldo -> [4] Confirmacion SweetAlert2 -> [5] PATCH /accounts/:id + POST /transactions -> [6] Comprobante.
+
 import {
     getAccountsByUser,
     getAccountByNumber,
     updateAccount,
     createTransaction
-} from "./api.js";
+} from "../../services/api.js";
 
 // ============================================
 // ELEMENTOS DE LOS FORMULARIOS
@@ -156,6 +158,7 @@ async function loadAccounts() {
 // TRANSFERENCIA ENTRE CUENTAS PROPIAS
 // ============================================
 
+// [FLUJO 1: TRANSFERENCIA PROPIA] Valida cuentas activas y saldo -> SweetAlert2 -> PATCH ambas cuentas -> POST transfer_out + transfer_in
 transferForm.addEventListener("submit", async (event) => {
 
     event.preventDefault();
@@ -380,6 +383,7 @@ loadAccounts();
 // TRANSFERENCIA A TERCEROS
 // ============================================
 
+// [FLUJO 2: TRANSFERENCIA A TERCEROS] Busca destino (GET /accounts?number) -> Valida estado/saldo -> SweetAlert2 -> PATCH ambas cuentas -> POST transfer_out + transfer_in
 thirdPartyForm.addEventListener("submit", async (event) => {
 
     event.preventDefault();
